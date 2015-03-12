@@ -1,7 +1,7 @@
 ## Welcome to the doc-network wiki!
 
 ### Chips, Hardware and Appliance
-Ethernet / OpenFlow chips/ASICs
+* Ethernet / OpenFlow chips/ASICs
 
 
 ### SDN/NFV technology
