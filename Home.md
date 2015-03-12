@@ -5,7 +5,8 @@
 
 
 ### SDN/NFV technology
-
+OpenConfig, YANG ...
+- SDN Central: [How Google & OpenConfig Plan to Model the Whole Network](https://www.sdxcentral.com/articles/news/how-google-openconfig-model-whole-network/2014/11/)
 
 ### misc / not organized yet
 
