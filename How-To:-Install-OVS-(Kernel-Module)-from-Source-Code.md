@@ -2,6 +2,8 @@
 > ハマったポイントは make modules_install して modprobe しても既存の Kernel Module を掴んでしまい、コンパイルしたのを使ってくれなかったところ。
 > make modules_install する前に既存の openvswitch.ko を消しておく必要がありました。
 
+**Version: OVS2.3.0**
+
 ## Summary:
 
 > download source code
