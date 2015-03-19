@@ -17,7 +17,7 @@ It could be updated based on **4.0-rcX** in future, but should be noted if it di
 
 Source Code Location
 ---
-Most of the Source code of Linux Bridge is located under net/bridge/.  
+Most of the Source code of Linux Bridge is located under `net/bridge/`.  
 You can assume files with no path info on this page are located here.  
 
 ```C
@@ -40,5 +40,19 @@ module_init(br_init)
 module_exit(br_deinit)
 ```
 
-To understand how module is initialized, look into `br_init` in the same file, `br.c`.
+To understand how module is initialized, let's look into `br_init` in the same file, `br.c`.  
+
+Summary of Bridge initialization sequence
+---
+1. `stp_proto_register(&br_stp_proto)`  
+aaaaaa  
+bbb
+1. `br_fdb_init()`  
+1. `register_pernet_subsys(&br_net_ops)`  
+1. `br_nf_core_init()`  
+1. `register_netdevice_notifier(&br_device_notifier)`  
+1. `register_netdev_switch_notifier(&br_netdev_switch_notifier)`  
+1. `br_netlink_init()`  
+1. `brioctl_set(br_ioctl_deviceless_stub)`  
+
 
