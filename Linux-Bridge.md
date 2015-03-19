@@ -40,7 +40,7 @@ module_init(br_init)
 module_exit(br_deinit)
 ```
 
-To understand how module is initialized, let's look into `br_init` in the same file, `br.c`.  
+To understand how the module is initialized, let's look into `br_init` in the same file, `br.c`.  
 
 Summary of Bridge initialization sequence
 ---
