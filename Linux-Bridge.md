@@ -20,7 +20,7 @@ Source Code Location
 Most of the Source code of Linux Bridge is located under net/bridge/.  
 You can assume files with no path info on this page are located here.  
 
-```
+```C
 net/bridge/
 $ ls
 Kconfig      br_fdb.c      br_ioctl.c      br_netlink.c      br_stp.c        br_sysfs_br.c
@@ -31,9 +31,13 @@ br_device.c  br_input.c    br_netfilter.c  br_private_stp.h  br_stp_timer.c  net
 
 Initialization of the module
 ===
+Initialization method of Linux Bridge module is registered by are using `module_init()` in `br.c`. 
+This is called when module is loaded via `insmod` or `modprobe`.
+You can also find method called during `rmmod` registered using `module_exit()`.
+```C
+module_init(br_init)
+module_exit(br_deinit)
+```
 
-Most of the Source code of Linux Bridge is located under net/bridge/.  
-You can assume files with no path info on this page are located here.  
+To understand how module is initialized, look into `br_init` in the same file, `br.c`.
 
-Most of the Source code of Linux Bridge is located under net/bridge/.  
-You can assume files with no path info on this page are located here.  
