@@ -40,15 +40,48 @@ To understand how the module is initialized, let's look into `br_init` in the sa
 
 Summary of Bridge initialization sequence
 ---
-1. `stp_proto_register(&br_stp_proto)`  
-aaaaaa  
-bbb
+Methods for initialization are called in below sequence.
+```C
+static int __init br_init(void)
+{
+	stp_proto_register(&br_stp_proto);
+	br_fdb_init();
+	register_pernet_subsys(&br_net_ops);
+	br_nf_core_init();
+	register_netdevice_notifier(&br_device_notifier);
+	register_netdev_switch_notifier(&br_netdev_switch_notifier);
+	br_netlink_init();
+	brioctl_set(br_ioctl_deviceless_stub);
+}
+```
+
+1. `stp_proto_register(&br_stp_proto)`    
+Register stp_pdu_rcv() to LLC for BPDU processing.  
 1. `br_fdb_init()`  
+Initialize Forwarding Database (fdb).
 1. `register_pernet_subsys(&br_net_ops)`  
+Register a network namespace subsystem which has init/exit functions called when network namespaces are created/destroyed respectively.  
 1. `br_nf_core_init()`  
+Initialize bridge netfilter. (just initializing percpu_counter)
 1. `register_netdevice_notifier(&br_device_notifier)`  
+Register br_device_event() which will process all netdev notifications. (ex: link up/down)
 1. `register_netdev_switch_notifier(&br_netdev_switch_notifier)`  
+Register br_netdev_switch_event() which will process notification from *Rocker*, virtual device emulating switch.
 1. `br_netlink_init()`  
+Initialize netlink.  
 1. `brioctl_set(br_ioctl_deviceless_stub)`  
+Set IOCTL hook, br_ioctl_deviceless_stub(), which will process IOCTL commands when device does not exists. (TODO: need confirmation)  
+Note: br_dev_ioctl() is registered in br_dev_setup() to handle IOCTL commands as bridge device. (br_device.c)  
+
+Now, let's look into details of each functions called above.
+
+1. stp_proto_register(&br_stp_proto)
+---
+aaaa
+
+2. br_fdb_init()
+---
+bbb
+
 
 
