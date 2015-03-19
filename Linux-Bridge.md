@@ -3,7 +3,7 @@ Introduction to Linux Bridge
 Index
 ---
 [Initialization of the module](#Initialization-of-the-module)  
-[Initialization of the module1](#Initialization of the module1)  
+[Initialization of the module1](#initialization-of-the-module1)  
 [Initialization of the module2](#Initialization of the module2)  
 [LINK1](#LINK1)  
 [LINK2](#LINK2)  
