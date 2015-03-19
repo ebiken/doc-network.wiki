@@ -3,6 +3,8 @@ Introduction to Linux Bridge
 Index
 ---
 [Initialization of the module](#Initialization of the module)
+[Initialization of the module1](#Initialization of the module1)
+[Initialization of the module2](#Initialization of the module2)
 
 
 Preface
@@ -141,7 +143,14 @@ You can assume files with no path info on this page are located here.
 
 
 
+#Initialization of the module1
 
+aaa
+
+
+##Initialization of the module2
+
+aaa
 
 
 Initialization of the module
