@@ -1,7 +1,7 @@
 Index
 ===
-[Introduction to Linux Bridge](#introduction-to-linux-bridge)
-[Initialization of the module](#initialization-of-the-module)  
+* [Introduction to Linux Bridge](#introduction-to-linux-bridge)
+* [Initialization of the module](#initialization-of-the-module)  
 
 Introduction to Linux Bridge
 ===
