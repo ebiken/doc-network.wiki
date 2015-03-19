@@ -28,7 +28,7 @@ br_fdb.c     br_mdb.c      br_private.h    br_stp_timer.c
 
 Initialization of the module
 ===
-Method which will initalize Linux Bridge module is registered using `module_init()` in `br.c`. 
+Method which will initialize Linux Bridge module is registered using `module_init()` in `br.c`. 
 This is called when module is loaded via `insmod` or `modprobe`.
 You can also find method called during `rmmod` registered using `module_exit()`.
 ```C
