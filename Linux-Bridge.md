@@ -158,9 +158,6 @@ int __init br_nf_core_init(void)
                         fbc->count = amount;
 ```
 
-4. br_nf_core_init()
----
-
 5. register_netdevice_notifier(&br_device_notifier)
 ---
 
