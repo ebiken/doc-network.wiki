@@ -102,7 +102,19 @@ int stp_proto_register(const struct stp_proto *proto)
 
 2. br_fdb_init()
 ---
+`br_fdb_init()` will initialize FDB by allocating memory area for `br_fdb_cache (global)` which is size of `struct net_bridge_fdb_entry`.
 
+```C
+int __init br_fdb_init(void)
+{
+         br_fdb_cache = kmem_cache_create("bridge_fdb_cache",
+                                          sizeof(struct net_bridge_fdb_entry),
+                                          0,
+                                          SLAB_HWCACHE_ALIGN, NULL);
+```
 
+*TODO: How br_fdb_cache is used should be explained in later section.*
 
+3. register_pernet_subsys(&br_net_ops)
+---
 
