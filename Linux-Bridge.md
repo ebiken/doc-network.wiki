@@ -117,13 +117,43 @@ int __init br_fdb_init(void)
 
 3. register_pernet_subsys(&br_net_ops)
 ---
-Register a network namespace subsystem which has init/exit functions called when network namespaces are created/destroyed respectively.
-For bridge, it only register `br_net_exit()` which is part of the `br_net_ops`.
+Register a network namespace subsystem which has init/exit functions called when network namespaces are created/destroyed respectively.  
+For bridge, it only registers `br_net_exit()` which is part of the `br_net_ops`.
 ```C
 static struct pernet_operations br_net_ops = {
         .exit   = br_net_exit,
 };
 ```
 
-4.
+4. br_nf_core_init()
 ---
+`br_nf_core_init()` simply set `pcpuc_entries` in `fake_dst_ops` to 0.  
+Note that `pcpuc_entries` is part of `struct dst_ops (include/net/dst_ops.h)`, and there are some other function pointers and variables which are not initialized in fake_dst_ops definition below.
+
+*TODO: Identify why netfilter wants this fake_dst_ops (fake destination cache?) in the first place.*  
+
+```C
+(net/bridge/br_nf_core.c)
+static struct dst_ops fake_dst_ops = {
+        .family         = AF_INET,
+        .protocol       = cpu_to_be16(ETH_P_IP),
+        .update_pmtu    = fake_update_pmtu,
+        .redirect       = fake_redirect,
+        .cow_metrics    = fake_cow_metrics,
+        .neigh_lookup   = fake_neigh_lookup,
+        .mtu            = fake_mtu,
+};
+```
+
+Simplified view of the code path:
+```C
+(br_nf_core.c)
+int __init br_nf_core_init(void)
+        return dst_entries_init(&fake_dst_ops);
+        > (include/net/dst_ops.h)
+        > static inline int dst_entries_init(struct dst_ops *dst)
+                return percpu_counter_init(&dst->pcpuc_entries, 0, GFP_KERNEL);
+                > (include/linux/percpu_counter.h)
+                > static inline int percpu_counter_init(struct percpu_counter *fbc, s64 amount, gfp_t gfp)
+                        fbc->count = amount;
+```
