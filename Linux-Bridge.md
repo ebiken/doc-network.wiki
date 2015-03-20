@@ -160,13 +160,20 @@ int __init br_nf_core_init(void)
 
 5. register_netdevice_notifier(&br_device_notifier)
 ---
+> Register br_device_event() which will process all netdev notifications. (ex: link up/down)
+
 
 6. register_netdev_switch_notifier(&br_netdev_switch_notifier)
 ---
+> Register br_netdev_switch_event() which will process notification from Rocker, virtual device emulating switch.
+
 
 7. br_netlink_init()
 ---
+> Initialize netlink.
+
 
 8. brioctl_set(br_ioctl_deviceless_stub)
 ---
-
+> Set IOCTL hook, br_ioctl_deviceless_stub(), which will process IOCTL commands when device does not exists. (TODO: need confirmation)
+> Note: br_dev_ioctl() is registered in br_dev_setup() to handle IOCTL commands as bridge device. (br_device.c)
