@@ -117,4 +117,13 @@ int __init br_fdb_init(void)
 
 3. register_pernet_subsys(&br_net_ops)
 ---
+Register a network namespace subsystem which has init/exit functions called when network namespaces are created/destroyed respectively.
+For bridge, it only register `br_net_exit()` which is part of the `br_net_ops`.
+```C
+static struct pernet_operations br_net_ops = {
+        .exit   = br_net_exit,
+};
+```
 
+4.
+---
