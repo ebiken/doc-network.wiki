@@ -77,11 +77,32 @@ Now, let's look into details of each functions called above.
 
 1. stp_proto_register(&br_stp_proto)
 ---
-aaaa
+`stp_proto_register()` is defined in (net/802/stp.c) as part of STP (Spanning Tree Protocol) implementation.
+This method is used to register function pointer which will process BPDU.
+br_stp_rcv(), which is the function to be registered is included in `struct stp_proto br_stp_proto` as below.  
+
+```C
+(br.c)
+static const struct stp_proto br_stp_proto = {
+        .rcv    = br_stp_rcv,
+};
+```
+In `stp_proto_register()`, it will open LLC interface asking to call `stp_pdu_rcv()` for LLC_SAP_BSPAN(0x42), then register `br_stp_proto` including `.rcv = br_stp_rcv` which is called from `stp_pdu_rcv()` to actually handle the BPDU passed from LLC.
+
+```C
+(net/802/stp.c)
+int stp_proto_register(const struct stp_proto *proto)
+{
+...
+        if (sap_registered++ == 0) {
+                sap = llc_sap_open(LLC_SAP_BSPAN, stp_pdu_rcv);
+...
+                rcu_assign_pointer(stp_proto, proto);
+```
 
 2. br_fdb_init()
 ---
-bbb
+
 
 
 
