@@ -1,7 +1,7 @@
 Index
 ---
-[ip command overview](#ip-command-overview)  
-[ip link : do_iplink()](#ip-link--do_iplink)  
+- [ip command overview](#ip-command-overview)  
+- [ip link : do_iplink()](#ip-link--do_iplink)  
 
 
 ip command overview
