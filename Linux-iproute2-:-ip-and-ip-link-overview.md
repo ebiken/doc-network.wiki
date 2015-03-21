@@ -78,10 +78,10 @@ static const struct cmd {
 };
 ```
 
-do_iplink(int argc, char **argv)  
+ip link : do_iplink()  
 ---
 
-`do_iplink()` is defined in (iproue2/iplink.c).
+`do_iplink(int argc, char **argv)` is defined in (iproue2/iplink.c).
 
 If there are one or more COMMAND specified (argc > 0) and if `iplink_have_newlink()` is true, it will call `iplink_modify()` with arguments dependent to each COMMAND, "add / set / replace / delete".
 
