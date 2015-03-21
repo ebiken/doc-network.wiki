@@ -160,8 +160,32 @@ int __init br_nf_core_init(void)
 
 5. register_netdevice_notifier(&br_device_notifier)
 ---
-> Register br_device_event() which will process all netdev notifications. (ex: link up/down)
+Register `br_device_event()` which will process all netdev notifications. (ex: link up/down)
+```C
+static struct notifier_block br_device_notifier = {
+        .notifier_call = br_device_event
+};
 
+static int __init br_init(void)
+{
+...
+        register_netdevice_notifier(&br_device_notifier)
+```
+
+In `br_device_event()`, below NETDEV related netlink notifications are processed mainly in `switch (event) { case NETDEV_XXX: }`.
+```C
+NETDEV_REGISTER
+NETDEV_CHANGEMTU
+NETDEV_CHANGEADDR
+NETDEV_CHANGE
+NETDEV_FEAT_CHANGE
+NETDEV_DOWN
+NETDEV_UP
+NETDEV_UNREGISTER
+NETDEV_CHANGENAME
+NETDEV_PRE_TYPE_CHANGE
+NETDEV_RESEND_IGMP
+```
 
 6. register_netdev_switch_notifier(&br_netdev_switch_notifier)
 ---
