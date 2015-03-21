@@ -14,7 +14,7 @@ ip link set dev eth1 up
 - [](#)  
 
 
-Adding bridge 
+Adding bridge
 ---
 ip link add name br0 type bridge // create bridge link br0
 a
