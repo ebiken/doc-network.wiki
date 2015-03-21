@@ -1,3 +1,9 @@
+Index
+---
+[ip command overview](#ip-command-overview)
+[ip link : do_iplink()](#ip-link--do_iplink)
+
+
 ip command overview
 ---
 
@@ -78,7 +84,7 @@ static const struct cmd {
 };
 ```
 
-ip link : do_iplink()  
+ip link : do_iplink()
 ---
 
 `do_iplink(int argc, char **argv)` is defined in (iproue2/iplink.c).
