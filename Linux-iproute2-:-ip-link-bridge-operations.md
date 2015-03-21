@@ -16,7 +16,7 @@ ip link set dev eth1 up
 
 Adding bridge
 ---
-Command to add bridge is as follows.
+Command to add bridge is as follows.  
 `ip link add name br0 type bridge`  
   
 When this command is executed,  
@@ -27,7 +27,7 @@ xxxxxxxxxxxxxxxx
 
 Bringing bridge UP
 ---
-Command to bring bridge UP is as follows.
+Command to bring bridge UP is as follows.  
 `ip link set dev br0 up`  
   
 When this command is executed,  
@@ -42,7 +42,7 @@ a
 
 Adding interface to bridge
 ---
-Command to add bridge is as follows.
+Command to add bridge is as follows.  
 `ip link set dev eth1 master br0`  
   
 When this command is executed,  
@@ -56,7 +56,7 @@ a
 
 Bringing interface UP
 ---
-Command to add bridge is as follows.
+Command to add bridge is as follows.  
 `ip link set dev eth1 up`  
 
   
