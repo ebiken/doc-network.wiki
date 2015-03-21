@@ -1,0 +1,147 @@
+
+ip command is part of iproute2 tools group, whoes syntax is `ip [ OPTIONS ] OBJECT { COMMAND | help }`.  
+
+As described in `man ip`, COMMAND specifies the action to perform on the object. The set of possible actions depends on the object type.  
+Instead of `man ip`, use `ip OBJECT help` command to list available commands and argument syntax conventions.  
+
+An example for OBJECT=link:
+
+```C
+$ ip link help
+Usage: ip link add [link DEV] [ name ] NAME
+                   [ txqueuelen PACKETS ]
+                   [ address LLADDR ]
+                   [ broadcast LLADDR ]
+                   [ mtu MTU ] [index IDX ]
+                   [ numtxqueues QUEUE_COUNT ]
+                   [ numrxqueues QUEUE_COUNT ]
+                   type TYPE [ ARGS ]
+       ip link delete DEV type TYPE [ ARGS ]
+
+       ip link set { dev DEVICE | group DEVGROUP } [ { up | down } ]
+                          [ arp { on | off } ]
+                          [ dynamic { on | off } ]
+                          [ multicast { on | off } ]
+                          [ allmulticast { on | off } ]
+                          [ promisc { on | off } ]
+                          [ trailers { on | off } ]
+                          [ txqueuelen PACKETS ]
+                          [ name NEWNAME ]
+                          [ address LLADDR ]
+                          [ broadcast LLADDR ]
+                          [ mtu MTU ]
+                          [ netns PID ]
+                          [ netns NAME ]
+                         [ link-netnsid ID ]
+                          [ alias NAME ]
+                          [ vf NUM [ mac LLADDR ]
+                                   [ vlan VLANID [ qos VLAN-QOS ] ]
+                                   [ rate TXRATE ] ]
+                                   [ spoofchk { on | off} ] ]
+                                   [ state { auto | enable | disable} ] ]
+                          [ master DEVICE ]
+                          [ nomaster ]
+                          [ addrgenmode { eui64 | none } ]
+       ip link show [ DEVICE | group GROUP ] [up] [master DEV] [type TYPE]
+       ip link help [ TYPE ]
+
+TYPE := { vlan | veth | vcan | dummy | ifb | macvlan | macvtap |
+          bridge | bond | ipoib | ip6tnl | ipip | sit | vxlan |
+          gre | gretap | ip6gre | ip6gretap | vti | nlmon |
+          bond_slave | ipvlan }
+```C
+
+Function called for each OBJECT are defined in `static const struct cmd {}`. (ip.c)  
+`do_cmd()` will be called when ip command is executed, and `dp_link` is called for `ip link` command which is related to OBJECT bridge.
+
+```C
+(iproute2/ip.c)
+static int do_cmd(const char *argv0, int argc, char **argv)
+{
+        const struct cmd *c;
+
+        for (c = cmds; c->cmd; ++c) {
+                if (matches(argv0, c->cmd) == 0) {
+                        return -(c->func(argc-1, argv+1));
+```
+
+```C
+static const struct cmd {
+        const char *cmd;
+        int (*func)(int argc, char **argv);
+} cmds[] = {
+...
+        { "link",       do_iplink },
+};
+
+
+### do_iplink(int argc, char **argv)  
+
+`do_iplink()` is defined in (iproue2/iplink.c).
+
+If there are one or more COMMAND specified (argc >0) and if `iplink_have_newlink()` is true, it will call `iplink_modify()` with arguments dependent to each COMMAND "add / set / replace / delete".
+
+```C
+int do_iplink(int argc, char **argv)
+{
+        if (argc > 0) {
+                if (iplink_have_newlink()) {
+                        if (matches(*argv, "add") == 0)
+                                return iplink_modify(RTM_NEWLINK,
+                                                     NLM_F_CREATE|NLM_F_EXCL,
+                                                     argc-1, argv+1);
+                        if (matches(*argv, "set") == 0 ||
+                            matches(*argv, "change") == 0)
+                                return iplink_modify(RTM_NEWLINK, 0,
+                                                     argc-1, argv+1);
+                        if (matches(*argv, "replace") == 0)
+                                return iplink_modify(RTM_NEWLINK,
+                                                     NLM_F_CREATE|NLM_F_REPLACE,
+                                                     argc-1, argv+1);
+                        if (matches(*argv, "delete") == 0)
+                                return iplink_modify(RTM_DELLINK, 0,
+                                                     argc-1, argv+1);
+                } else {
+```
+
+If `iplink_have_newlink()` was not true and IPLINK_IOCTL_COMPAT was defined, `do_set(argc-1, argv+1)` will be called for COMMAND "set".  
+If IPLINK_IOCTL_COMPAT was not defined, it would not do anything.
+
+```C
+#if IPLINK_IOCTL_COMPAT
+                        if (matches(*argv, "set") == 0)
+                                return do_set(argc-1, argv+1);
+#endif
+                }
+```
+
+If COMMAND was "show / lst / list", or if no COMMAND was specified (i.e. `ip link`), `ipaddr_list_link(argc-1, argv+1)` will be called and list of link will be displayed.
+
+```C
+$ ip link
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP mode DEFAULT group default qlen 1000
+```
+
+If COMMAND was "help", then `do_help(argc-1, argv+1)` will be called to show available commands and argument syntax conventions. (See `ip link help` output above.)
+
+```C
+                }
+                if (matches(*argv, "show") == 0 ||
+                    matches(*argv, "lst") == 0 ||
+                    matches(*argv, "list") == 0)
+                        return ipaddr_list_link(argc-1, argv+1);
+                if (matches(*argv, "help") == 0) {
+                        do_help(argc-1, argv+1);
+                        return 0;
+                }
+        } else
+                return ipaddr_list_link(0, NULL);
+
+        fprintf(stderr, "Command \"%s\" is unknown, try \"ip link help\".\n", *argv);
+        exit(-1);
+}
+```
+
+### EOF
