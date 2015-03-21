@@ -1,9 +1,16 @@
 Index
 ===
-* [x](#xx)
+* [Initialization of the module](#Initialization-of-the-module)
+* [Summary of Bridge initialization sequence](#Summary-of-Bridge-initialization-sequence)
+* [1. stp_proto_register(&br_stp_proto)](#1. stp_proto_register(&br_stp_proto))
+* [](#)
+* [](#)
+* [](#)
+* [](#)
+* [](#)
 
 Initialization of the module
-===
+---
 Method which will initialize Linux Bridge module is registered using `module_init()` in `br.c`. 
 This is called when module is loaded via `insmod` or `modprobe`.
 You can also find method called during `rmmod` registered using `module_exit()`.
