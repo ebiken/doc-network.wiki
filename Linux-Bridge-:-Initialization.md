@@ -6,8 +6,8 @@ Index
 * [2. br_fdb_init()](#2-br_fdb_init)
 * [3. register_pernet_subsys(&br_net_ops)](#3-register_pernet_subsysbr_net_ops)
 * [4. br_nf_core_init()](#4-br_nf_core_init)
-* [5. register_netdevice_notifier(&br_device_notifier)](#5-register_netdevice_notifierbr_device_notifie)r
-* [6. register_netdev_switch_notifier(&br_netdev_switch_notifier)](#6-register_netdev_switch_notifierbr)_netdev_switch_notifier
+* [5. register_netdevice_notifier(&br_device_notifier)](#5-register_netdevice_notifierbr_device_notifier)
+* [6. register_netdev_switch_notifier(&br_netdev_switch_notifier)](#6-register_netdev_switch_notifierbr_netdev_switch_notifier)
 * [7. br_netlink_init()](#7-br_netlink_init)
 * [8. brioctl_set(br_ioctl_deviceless_stub)](#8-brioctl_setbr_ioctl_deviceless_stub)
 
