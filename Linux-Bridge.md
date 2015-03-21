@@ -183,8 +183,17 @@ NETDEV_RESEND_IGMP
 ```
 
 ### 6. register_netdev_switch_notifier(&br_netdev_switch_notifier)
-> Register br_netdev_switch_event() which will process notification from Rocker, virtual device emulating switch.
-
+Register `br_netdev_switch_event()` which will process notification from Rocker, virtual device emulating switch developed by Jiri Pirko and Scott Feldman.  
+Only below two events are processed in `br_netdev_switch_event()`
+```C
+NETDEV_SWITCH_FDB_ADD
+NETDEV_SWITCH_FDB_DEL
+```
+> Rocker currently supports offloading basic Layer 2 switching (bridging) to the device and L3, ACL, OVS/OpenFlow are planned. Thus always check the source code for changes expecting it to happen frequently.
+> Some links to start learning Rocker.
+> - https://netdev01.org/docs/feldman-Rocker.pdf
+> - http://lists.nongnu.org/archive/html/qemu-devel/2014-12/msg03656.html
+> - https://github.com/scottfeldman/qemu-rocker
 
 ### 7. br_netlink_init()
 > Initialize netlink.
