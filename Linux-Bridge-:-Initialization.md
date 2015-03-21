@@ -246,7 +246,7 @@ struct rtnl_link_ops br_link_ops __read_mostly = {
 Set IOCTL hook `br_ioctl_deviceless_stub()` which will process IOCTL commands when device does not exists, SIOCBRADDBR / SIOCBRDELBR, for adding / removing bridge device.  
 SIOCGIFBR / SIOCSIFBR are for old interface which calls `old_deviceless(net, uarg)`. Commands in uarg are used for further processing. (BRCTL_ADD_BRIDGE / BRCTL_DEL_BRIDGE / BRCTL_GET_VERSION / BRCTL_GET_BRIDGES)
 
-> Note: `br_dev_ioctl()` is registered in `br_dev_setup()` to handle IOCTL commands as bridge device. (br_device.c)
+> Note: `br_dev_ioctl()` is registered in `br_dev_setup()` to handle IOCTL commands as bridge device. (br_device.c)  
 > TODO: details should be explained in section about "adding bridge".
 
 ```C
