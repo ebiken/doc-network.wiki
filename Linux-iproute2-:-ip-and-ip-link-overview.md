@@ -1,5 +1,6 @@
 
-ip command is part of iproute2 tools group, whoes syntax is `ip [ OPTIONS ] OBJECT { COMMAND | help }`.  
+ip command is part of iproute2 tools group, whoes syntax is  
+`ip [ OPTIONS ] OBJECT { COMMAND | help }`.  
 
 As described in `man ip`, COMMAND specifies the action to perform on the object. The set of possible actions depends on the object type.  
 Instead of `man ip`, use `ip OBJECT help` command to list available commands and argument syntax conventions.  
