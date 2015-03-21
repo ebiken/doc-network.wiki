@@ -49,7 +49,7 @@ TYPE := { vlan | veth | vcan | dummy | ifb | macvlan | macvtap |
           bridge | bond | ipoib | ip6tnl | ipip | sit | vxlan |
           gre | gretap | ip6gre | ip6gretap | vti | nlmon |
           bond_slave | ipvlan }
-```C
+```
 
 Function called for each OBJECT are defined in `static const struct cmd {}`. (ip.c)  
 `do_cmd()` will be called when ip command is executed, and `dp_link` is called for `ip link` command which is related to OBJECT bridge.
