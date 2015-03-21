@@ -19,9 +19,9 @@ Adding bridge
 Command to add bridge is as follows.
 `ip link add name br0 type bridge`  
 
-From `do_iplink()`, 
+
   
-`iplink_modify(RTM_NEWLINK, NLM_F_CREATE|NLM_F_EXCL, argc-1, argv+1);`  
+When this command is executed, `iplink_modify(RTM_NEWLINK, NLM_F_CREATE|NLM_F_EXCL, argc-1, argv+1);` is called from `do_iplink()`.  
 
 a
 a
