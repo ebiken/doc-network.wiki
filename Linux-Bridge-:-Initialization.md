@@ -176,7 +176,43 @@ NETDEV_SWITCH_FDB_DEL
 > - https://github.com/scottfeldman/qemu-rocker
 
 ### 7. br_netlink_init()
-> Initialize netlink.
+3 functions are called for netlink related initialization in `br_netlink_init()`.  
+```C
+(net/bridge/br_netlink.c)
+int __init br_netlink_init(void)
+{
+...
+        br_mdb_init();
+        rtnl_af_register(&br_af_ops);
+        err = rtnl_link_register(&br_link_ops);
+```
+
+3 rtnetlink message types are registered in `br_mdb_init(void)`.
+```C
+(net/bridge/br_mdb.c)
+void br_mdb_init(void)
+{
+        rtnl_register(PF_BRIDGE, RTM_GETMDB, NULL, br_mdb_dump, NULL);
+        rtnl_register(PF_BRIDGE, RTM_NEWMDB, br_mdb_add, NULL, NULL);
+        rtnl_register(PF_BRIDGE, RTM_DELMDB, br_mdb_del, NULL, NULL);
+}
+
+(net/core/rtnetlink.c)
+/* rtnl_register proto type: */
+void rtnl_register(int protocol, int msgtype,
+                   rtnl_doit_func doit, rtnl_dumpit_func dumpit,
+                   rtnl_calcit_func calcit)
+```
+
+Register rtnl_af_ops (address family operations) with rtnetlink.  
+`.get_link_af_size` is Function to calculate size of address family specific netlink attributes.
+```C
+(net/bridge/br_netlink.c)
+static struct rtnl_af_ops br_af_ops __read_mostly = {
+        .family                 = AF_BRIDGE,
+        .get_link_af_size       = br_get_link_af_size,
+};
+```
 
 
 ### 8. brioctl_set(br_ioctl_deviceless_stub)
