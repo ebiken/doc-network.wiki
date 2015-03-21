@@ -187,7 +187,8 @@ int __init br_netlink_init(void)
         err = rtnl_link_register(&br_link_ops);
 ```
 
-3 rtnetlink message types are registered in `br_mdb_init(void)`.
+**1. `br_mdb_init(void)`**  
+3 rtnetlink message types are registered.
 ```C
 (net/bridge/br_mdb.c)
 void br_mdb_init(void)
@@ -204,6 +205,7 @@ void rtnl_register(int protocol, int msgtype,
                    rtnl_calcit_func calcit)
 ```
 
+**2. ` rtnl_af_register(&br_af_ops);`**  
 Register rtnl_af_ops (address family operations) with rtnetlink.  
 `.get_link_af_size` is Function to calculate size of address family specific netlink attributes.
 ```C
@@ -214,6 +216,31 @@ static struct rtnl_af_ops br_af_ops __read_mostly = {
 };
 ```
 
+**3. `rtnl_link_register(&br_link_ops);`**  
+Register rtnl_link_ops with rtnetlink.  
+This includes br_dev_setup() which is used to setup a new bridge device.  
+```C
+(net/bridge/br_netlink.c)
+struct rtnl_link_ops br_link_ops __read_mostly = {
+        .kind                   = "bridge",
+        .priv_size              = sizeof(struct net_bridge),
+        .setup                  = br_dev_setup,
+        .maxtype                = IFLA_BRPORT_MAX,
+        .policy                 = br_policy,
+        .validate               = br_validate,
+        .newlink                = br_dev_newlink,
+        .changelink             = br_changelink,
+        .dellink                = br_dev_delete,
+        .get_size               = br_get_size,
+        .fill_info              = br_fill_info,
+
+        .slave_maxtype          = IFLA_BRPORT_MAX,
+        .slave_policy           = br_port_policy,
+        .slave_changelink       = br_port_slave_changelink,
+        .get_slave_size         = br_port_get_slave_size,
+        .fill_slave_info        = br_port_fill_slave_info,
+};
+```
 
 ### 8. brioctl_set(br_ioctl_deviceless_stub)
 > Set IOCTL hook, br_ioctl_deviceless_stub(), which will process IOCTL commands when device does not exists. (TODO: need confirmation)
