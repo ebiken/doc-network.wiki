@@ -53,7 +53,7 @@ TYPE := { vlan | veth | vcan | dummy | ifb | macvlan | macvtap |
 ```
 
 Function called for each OBJECT are defined in `static const struct cmd {}`. (ip.c)  
-`do_cmd()` will be called when ip command is executed, and `dp_link` is called for `ip link` command where OBJECT is "link".
+`do_cmd()` will be called when ip command is executed, and `dp_link` is called for `ip link` command where OBJECT is "link".  
 
 ```C
 (iproute2/ip.c)
@@ -74,13 +74,13 @@ static const struct cmd {
 ...
         { "link",       do_iplink },
 };
-
+```
 
 ### do_iplink(int argc, char **argv)  
 
 `do_iplink()` is defined in (iproue2/iplink.c).
 
-If there are one or more COMMAND specified (argc >0) and if `iplink_have_newlink()` is true, it will call `iplink_modify()` with arguments dependent to each COMMAND "add / set / replace / delete".
+If there are one or more COMMAND specified (argc > 0) and if `iplink_have_newlink()` is true, it will call `iplink_modify()` with arguments dependent to each COMMAND, "add / set / replace / delete".
 
 ```C
 int do_iplink(int argc, char **argv)
@@ -105,8 +105,8 @@ int do_iplink(int argc, char **argv)
                 } else {
 ```
 
-If `iplink_have_newlink()` was not true and IPLINK_IOCTL_COMPAT was defined, `do_set(argc-1, argv+1)` will be called for COMMAND "set".  
-If IPLINK_IOCTL_COMPAT was not defined, it would not do anything.
+If `iplink_have_newlink()` was not true and IPLINK_IOCTL_COMPAT was defined, `do_set(argc-1, argv+1)` will be called for COMMAND, "set".  
+If IPLINK_IOCTL_COMPAT was not defined, it would do nothing and move to next line.
 
 ```C
 #if IPLINK_IOCTL_COMPAT
@@ -116,8 +116,9 @@ If IPLINK_IOCTL_COMPAT was not defined, it would not do anything.
                 }
 ```
 
-If COMMAND was "show / lst / list", or if no COMMAND was specified (i.e. `ip link`), `ipaddr_list_link(argc-1, argv+1)` will be called and list of link will be displayed.
+If COMMAND was "show / lst / list", or if no COMMAND was specified (i.e. `ip link`), `ipaddr_list_link(argc-1, argv+1)` will be called and list of link will be displayed.  
 
+Example of `ip link` which result is exactly same as `ip link show / lst / list`.
 ```C
 $ ip link
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default
@@ -125,7 +126,7 @@ $ ip link
 2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP mode DEFAULT group default qlen 1000
 ```
 
-If COMMAND was "help", then `do_help(argc-1, argv+1)` will be called to show available commands and argument syntax conventions. (See `ip link help` output above.)
+If COMMAND was "help", then `do_help(argc-1, argv+1)` will be called to show available commands and argument syntax conventions. (See `ip link help` above for output example.)
 
 ```C
                 }
