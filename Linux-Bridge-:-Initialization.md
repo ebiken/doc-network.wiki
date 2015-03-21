@@ -51,10 +51,10 @@ Initialize netlink.
 Set IOCTL hook, br_ioctl_deviceless_stub(), which will process IOCTL commands when device does not exists. (TODO: need confirmation)  
 Note: br_dev_ioctl() is registered in br_dev_setup() to handle IOCTL commands as bridge device. (br_device.c)  
 
-Now, let's look into details of each functions called above.
-
 Diving into each functions
 ---
+Now, let's look into the details of each functions called in `br_init()`.
+
 ### 1. stp_proto_register(&br_stp_proto)
 `stp_proto_register()` is defined in (net/802/stp.c) as part of STP (Spanning Tree Protocol) implementation.
 This method is used to register function pointer which will process BPDU.
