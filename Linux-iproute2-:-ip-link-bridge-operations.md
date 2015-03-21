@@ -18,22 +18,22 @@ Adding bridge
 ---
 Command to add bridge is as follows.
 `ip link add name br0 type bridge`  
-
-
   
 When this command is executed,  
-  `iplink_modify(RTM_NEWLINK, NLM_F_CREATE|NLM_F_EXCL, argc-1, argv+1);`  
+`iplink_modify(RTM_NEWLINK, NLM_F_CREATE|NLM_F_EXCL, argc-1, argv+1);`  
 is called from `do_iplink()`.  
 
-a
-a
-a
-a
-
+xxxxxxxxxxxxxxxx
 
 Bringing bridge UP
 ---
-ip link set dev br0 up           // change bridge state to up
+Command to bring bridge UP is as follows.
+`ip link set dev br0 up`  
+  
+When this command is executed,  
+`iplink_modify(RTM_NEWLINK, 0, argc-1, argv+1);`  
+is called from `do_iplink()`.  
+
 a
 a
 a
@@ -42,8 +42,13 @@ a
 
 Adding interface to bridge
 ---
-ip link set dev eth1 master br0  // add eht1 to br0
-a
+Command to add bridge is as follows.
+`ip link set dev eth1 master br0`  
+  
+When this command is executed,  
+`iplink_modify(RTM_NEWLINK, 0, argc-1, argv+1);` 
+is called from `do_iplink()`.  
+
 a
 a
 a
@@ -51,7 +56,13 @@ a
 
 Bringing interface UP
 ---
-ip link set dev eth1 up          // change eth1 state to up
+Command to add bridge is as follows.
+`ip link set dev eth1 up`  
+
+  
+When this command is executed,  
+`iplink_modify(RTM_NEWLINK, 0, argc-1, argv+1);` 
+is called from `do_iplink()`.  
 
 a
 a
