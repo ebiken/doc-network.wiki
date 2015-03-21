@@ -75,8 +75,7 @@ Note: br_dev_ioctl() is registered in br_dev_setup() to handle IOCTL commands as
 
 Now, let's look into details of each functions called above.
 
-1. stp_proto_register(&br_stp_proto)
----
+### 1. stp_proto_register(&br_stp_proto)
 `stp_proto_register()` is defined in (net/802/stp.c) as part of STP (Spanning Tree Protocol) implementation.
 This method is used to register function pointer which will process BPDU.
 br_stp_rcv(), which is the function to be registered is included in `struct stp_proto br_stp_proto` as below.  
@@ -100,8 +99,7 @@ int stp_proto_register(const struct stp_proto *proto)
                 rcu_assign_pointer(stp_proto, proto);
 ```
 
-2. br_fdb_init()
----
+### 2. br_fdb_init()
 `br_fdb_init()` will initialize FDB by allocating memory area for `br_fdb_cache (global)` which is size of `struct net_bridge_fdb_entry`.
 
 ```C
@@ -115,8 +113,7 @@ int __init br_fdb_init(void)
 
 *TODO: How br_fdb_cache is used should be explained in later section.*
 
-3. register_pernet_subsys(&br_net_ops)
----
+### 3. register_pernet_subsys(&br_net_ops)
 Register a network namespace subsystem which has init/exit functions called when network namespaces are created/destroyed respectively.  
 For bridge, it only registers `br_net_exit()` which is part of the `br_net_ops`.
 ```C
@@ -125,8 +122,7 @@ static struct pernet_operations br_net_ops = {
 };
 ```
 
-4. br_nf_core_init()
----
+### 4. br_nf_core_init()
 `br_nf_core_init()` simply set `pcpuc_entries` in `fake_dst_ops` to 0.  
 Note that `pcpuc_entries` is part of `struct dst_ops (include/net/dst_ops.h)`, and there are some other function pointers and variables which are not initialized in fake_dst_ops definition below.
 
@@ -158,8 +154,7 @@ int __init br_nf_core_init(void)
                         fbc->count = amount;
 ```
 
-5. register_netdevice_notifier(&br_device_notifier)
----
+### 5. register_netdevice_notifier(&br_device_notifier)
 Register `br_device_event()` which will process all netdev notifications. (ex: link up/down)
 ```C
 static struct notifier_block br_device_notifier = {
@@ -187,17 +182,14 @@ NETDEV_PRE_TYPE_CHANGE
 NETDEV_RESEND_IGMP
 ```
 
-6. register_netdev_switch_notifier(&br_netdev_switch_notifier)
----
+### 6. register_netdev_switch_notifier(&br_netdev_switch_notifier)
 > Register br_netdev_switch_event() which will process notification from Rocker, virtual device emulating switch.
 
 
-7. br_netlink_init()
----
+### 7. br_netlink_init()
 > Initialize netlink.
 
 
-8. brioctl_set(br_ioctl_deviceless_stub)
----
+### 8. brioctl_set(br_ioctl_deviceless_stub)
 > Set IOCTL hook, br_ioctl_deviceless_stub(), which will process IOCTL commands when device does not exists. (TODO: need confirmation)
 > Note: br_dev_ioctl() is registered in br_dev_setup() to handle IOCTL commands as bridge device. (br_device.c)
