@@ -155,7 +155,7 @@ int __init br_nf_core_init(void)
 ```
 
 ### 5. register_netdevice_notifier(&br_device_notifier)
-Register `br_device_event()` which will process all netdev notifications. (ex: link up/down)
+Register `br_device_event()` to Kernel Notifier Chain which will process all netdev notifications. (ex: link up/down)
 ```C
 static struct notifier_block br_device_notifier = {
         .notifier_call = br_device_event
@@ -167,7 +167,7 @@ static int __init br_init(void)
         register_netdevice_notifier(&br_device_notifier)
 ```
 
-In `br_device_event()`, below NETDEV related netlink notifications are processed mainly in `switch (event) { case NETDEV_XXX: }`.
+In `br_device_event()`, below NETDEV related notifications are processed mainly in `switch (event) { case NETDEV_XXX: }`.
 ```C
 NETDEV_REGISTER
 NETDEV_CHANGEMTU
@@ -189,7 +189,7 @@ Only below two events are processed in `br_netdev_switch_event()`
 NETDEV_SWITCH_FDB_ADD
 NETDEV_SWITCH_FDB_DEL
 ```
-> Rocker currently supports offloading basic Layer 2 switching (bridging) to the device and L3, ACL, OVS/OpenFlow are planned. Thus always check the source code for changes expecting it to happen frequently.
+> Rocker currently supports offloading basic Layer 2 switching (bridging) to the device and L3, ACL, OVS/OpenFlow are planned. Thus always check the source code for changes expecting it to happen frequently.  
 > Some links to start learning Rocker.
 > - https://netdev01.org/docs/feldman-Rocker.pdf
 > - http://lists.nongnu.org/archive/html/qemu-devel/2014-12/msg03656.html
