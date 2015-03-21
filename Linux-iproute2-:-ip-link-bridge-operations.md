@@ -3,14 +3,10 @@
 
 Index
 ---
-- [Adding bridge](#adding-bridge)  
-ip link add name br0 type bridge
-- [Bringing bridge UP](#bringing-bridge-up)  
-ip link set dev br0 up
-- [Adding interface to bridge](#adding-interface-to-bridge)  
-ip link set dev eth1 master br0
-- [Bringing interface UP](#bringing-interface-up)  
-ip link set dev eth1 up
+- [Adding bridge](#adding-bridge) : `ip link add name br0 type bridge`
+- [Bringing bridge UP](#bringing-bridge-up) : `ip link set dev br0 up`
+- [Adding interface to bridge](#adding-interface-to-bridge) : `ip link set dev eth1 master br0`
+- [Bringing interface UP](#bringing-interface-up) : `ip link set dev eth1 up`
 - [](#)  
 
 
