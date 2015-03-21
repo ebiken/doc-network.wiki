@@ -16,8 +16,13 @@ ip link set dev eth1 up
 
 Adding bridge
 ---
-ip link add name br0 type bridge // create bridge link br0
-a
+Command to add bridge is as follows.
+`ip link add name br0 type bridge`  
+
+From `do_iplink()`, 
+  
+`iplink_modify(RTM_NEWLINK, NLM_F_CREATE|NLM_F_EXCL, argc-1, argv+1);`  
+
 a
 a
 a
