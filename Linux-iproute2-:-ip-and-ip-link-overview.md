@@ -1,4 +1,5 @@
-## ip command overview.
+ip command overview
+---
 
 ip command is part of iproute2 tools group, whoes syntax is  
 `ip [ OPTIONS ] OBJECT { COMMAND | help }`.  
@@ -77,7 +78,8 @@ static const struct cmd {
 };
 ```
 
-### do_iplink(int argc, char **argv)  
+do_iplink(int argc, char **argv)  
+---
 
 `do_iplink()` is defined in (iproue2/iplink.c).
 
