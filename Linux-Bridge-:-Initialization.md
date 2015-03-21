@@ -1,15 +1,8 @@
 Index
-===
+---
 * [Initialization of the module](#initialization-of-the-module)
 * [Summary of Bridge initialization sequence](#summary-of-bridge-initialization-sequence)
-* [1. stp_proto_register(&br_stp_proto)](#1-stp_proto_registerbr_stp_proto)
-* [2. br_fdb_init()](#2-br_fdb_init)
-* [3. register_pernet_subsys(&br_net_ops)](#3-register_pernet_subsysbr_net_ops)
-* [4. br_nf_core_init()](#4-br_nf_core_init)
-* [5. register_netdevice_notifier(&br_device_notifier)](#5-register_netdevice_notifierbr_device_notifier)
-* [6. register_netdev_switch_notifier(&br_netdev_switch_notifier)](#6-register_netdev_switch_notifierbr_netdev_switch_notifier)
-* [7. br_netlink_init()](#7-br_netlink_init)
-* [8. brioctl_set(br_ioctl_deviceless_stub)](#8-brioctl_setbr_ioctl_deviceless_stub)
+* [Diving into each functions](#diving-into-each-functions)
 
 Initialization of the module
 ---
@@ -60,6 +53,8 @@ Note: br_dev_ioctl() is registered in br_dev_setup() to handle IOCTL commands as
 
 Now, let's look into details of each functions called above.
 
+Diving into each functions
+---
 ### 1. stp_proto_register(&br_stp_proto)
 `stp_proto_register()` is defined in (net/802/stp.c) as part of STP (Spanning Tree Protocol) implementation.
 This method is used to register function pointer which will process BPDU.
