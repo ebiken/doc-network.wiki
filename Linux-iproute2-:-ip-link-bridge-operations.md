@@ -19,11 +19,6 @@ When this command is executed,
 `iplink_modify(RTM_NEWLINK, NLM_F_CREATE|NLM_F_EXCL, argc-1, argv+1);`  
 is called from `do_iplink()`.  
 
-```C
-(iproute2/ip/iplink.c)
-static int iplink_modify(int cmd, unsigned int flags, int argc, char **argv)
-{
-```
 
 
 ** TODO TODO TODO TODO TODO **
