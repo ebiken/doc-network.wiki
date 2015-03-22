@@ -20,7 +20,7 @@ When this command is executed,
 is called from `do_iplink()`.  
 
 ```C
-(iproute2/iplink.c)
+(iproute2/ip/iplink.c)
 static int iplink_modify(int cmd, unsigned int flags, int argc, char **argv)
 {
 ```
