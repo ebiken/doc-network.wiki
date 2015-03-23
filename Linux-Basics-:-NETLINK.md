@@ -3,7 +3,9 @@ Linux Basics : NETLINK
 netlink socket
 ---
 netlink_socket can be created using syntax below:  
-`netlink_socket = socket(AF_NETLINK, socket_type, netlink_family);`C  
+```C
+netlink_socket = socket(AF_NETLINK, socket_type, netlink_family);
+```  
 
 netlink_family are defined in (linux/netlink.h) as NETLINK_xxx.
 Below are some examples related to networking.
