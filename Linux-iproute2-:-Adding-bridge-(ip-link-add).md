@@ -1,7 +1,6 @@
 Adding bridge
 ---
-Command to add bridge is as follows.  
-`ip link add name br0 type bridge`  
+Command to add bridge is as follows.   link add name br0 type bridge`  
 
 When this command is executed, `do_iplink()` will call  
 `iplink_modify(RTM_NEWLINK, NLM_F_CREATE|NLM_F_EXCL, argc-1, argv+1);`  
@@ -162,6 +161,7 @@ $2 = (struct link_util *) 0x667ca0 <bridge_link_util>
 
 **Create message (iovec, msghdr) and set netlink addr.**  
 ```C
+(iproute2/lib/libnetlink.c)
 303 int rtnl_talk(struct rtnl_handle *rtnl, struct nlmsghdr *n, pid_t peer,
 304               unsigned groups, struct nlmsghdr *answer)
 305 {
@@ -190,6 +190,7 @@ $2 = (struct link_util *) 0x667ca0 <bridge_link_util>
 
 **Set squence numb. Flag NLM_F_ACK to receive ACK.**  
 ```C
+(iproute2/lib/libnetlink.c)
 327         n->nlmsg_seq = seq = ++rtnl->seq;
 329         if (answer == NULL)
 330                 n->nlmsg_flags |= NLM_F_ACK;
@@ -204,6 +205,7 @@ Note: `rtnl->fd` is defined in global scope as `&rth` and set via `rtnl_open()` 
 
 **Receive message via `recvmsg()` and check for error.**  
 ```C
+(iproute2/lib/libnetlink.c)
 339         memset(buf,0,sizeof(buf));
 341         iov.iov_base = buf;
 
