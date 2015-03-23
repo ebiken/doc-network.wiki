@@ -42,15 +42,20 @@ static int iplink_modify(int cmd, unsigned int flags, int argc, char **argv)
         memset(&req, 0, sizeof(req));
 ...
         req.n.nlmsg_len = NLMSG_LENGTH(sizeof(struct ifinfomsg));
-        req.n.nlmsg_flags = NLM_F_REQUEST|flags; // NLM_F_REQUEST|NLM_F_CREATE|NLM_F_EXCL
-        req.n.nlmsg_type = cmd;                  // RTM_NEWLINK
+        req.n.nlmsg_flags = NLM_F_REQUEST|flags;
+        req.n.nlmsg_type = cmd;
         req.i.ifi_family = preferred_family;
 ```
+- req.n.nlmsg_flags = NLM_F_REQUEST|NLM_F_CREATE|NLM_F_EXCL
+- req.n.nlmsg_type  = RTM_NEWLINK
 
 **Parse command options calling `iplink_parse()`.**  
 ```C
-
+        ret = iplink_parse(argc, argv, &req, &name, &type, &link, &dev, &group, &index);
 ```
+- Values would be set to arguments (ex: &name, &type) as result of this call to be used later in this function.
+- There are some code in `iplink_parse()` which could set/add flags / attributes to req. However, nothing would be set/add for this case.
+
 
 **Add interface name "br0" as an attribute of req. `rta_type IFLA_IFNAME`**  
 ```C
