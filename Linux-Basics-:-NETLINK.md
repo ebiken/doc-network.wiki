@@ -10,8 +10,8 @@ netlink_family are defined in (linux/netlink.h) as NETLINK_xxx.
 Below are some examples related to networking.
 ```C
 (netlink.h)
-#define NETLINK_ROUTE           0       /* Routing/device hook                          */
-#define NETLINK_SOCK_DIAG       4       /* socket monitoring                            */
+#define NETLINK_ROUTE           0       /* Routing/device hook     */
+#define NETLINK_SOCK_DIAG       4       /* socket monitoring       */
 #define NETLINK_NFLOG           5       /* netfilter/iptables ULOG */
 #define NETLINK_XFRM            6       /* ipsec */
 #define NETLINK_FIB_LOOKUP      10
