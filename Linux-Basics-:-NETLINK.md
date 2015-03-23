@@ -4,8 +4,8 @@ References from external sites.
 ---
 
 - [Netlink Library (libnl) explanation](http://www.infradead.org/~tgr/libnl/)
--   [Core Library Developer's Guide](http://www.infradead.org/~tgr/libnl/doc/core.html)
--   [Routing Library Developer's Guide](http://www.infradead.org/~tgr/libnl/doc/route.html)
+- > [Core Library Developer's Guide](http://www.infradead.org/~tgr/libnl/doc/core.html)
+- > [Routing Library Developer's Guide](http://www.infradead.org/~tgr/libnl/doc/route.html)
 
 netlink socket
 ---
