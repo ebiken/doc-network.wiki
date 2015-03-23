@@ -34,7 +34,8 @@ Let's look into the source code fragments which are doing above.
 > Source code from (iproute2/ip/iplink.c) if not specified.
 > $ git describe : v3.19.0-42-g36324eb (iproute2)
 
-**Create `struct iplink_req req`:**  
+### Create `struct iplink_req req`:
+
 ```C
 618 static int iplink_modify(int cmd, unsigned int flags, int argc, char **argv)
 619 {
