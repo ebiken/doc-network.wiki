@@ -156,15 +156,9 @@ $2 = (struct link_util *) 0x667ca0 <bridge_link_util>
 
 `rtnl_talk()` is part of libnetlink lib and wrapper doing below.
 - Create message (iovec, msghdr) and set netlink addr.  
-- Set flag NLM_F_ACK to receive ACK.  
+- Set squence numb. Flag NLM_F_ACK to receive ACK.  
 - Send netlink message via `sendmsg()`.  
 - Receive message via `recvmsg()` and check for error.
-
-Note: `&rth` is defined in global scope and set via `rtnl_open()` in `main()`.  
-```C
-(iproute2/ip/ip.c)
-struct rtnl_handle rth = { .fd = -1 };
-```
 
 **Create message (iovec, msghdr) and set netlink addr.**  
 ```C
@@ -194,21 +188,39 @@ struct rtnl_handle rth = { .fd = -1 };
 ```
 - peer / groups = 0 from `rtnl_talk()` arguments.
 
-
-**Set flag NLM_F_ACK to receive ACK.**  
+**Set squence numb. Flag NLM_F_ACK to receive ACK.**  
 ```C
-
+327         n->nlmsg_seq = seq = ++rtnl->seq;
+329         if (answer == NULL)
+330                 n->nlmsg_flags |= NLM_F_ACK;
 ```
 
 **Send netlink message via `sendmsg()`.**  
 ```C
-
+332         status = sendmsg(rtnl->fd, &msg, 0);
 ```
+Note: `rtnl->fd` is defined in global scope as `&rth` and set via `rtnl_open()` in `main()`.  
+(iproute2/ip/ip.c) `struct rtnl_handle rth = { .fd = -1 };`  
 
 **Receive message via `recvmsg()` and check for error.**  
 ```C
+339         memset(buf,0,sizeof(buf));
+341         iov.iov_base = buf;
 
+343         while (1) {
+344                 iov.iov_len = sizeof(buf);
+345                 status = recvmsg(rtnl->fd, &msg, 0);
+
+362                 for (h = (struct nlmsghdr*)buf; status >= sizeof(*h); ) {
+363                         int len = h->nlmsg_len;
+364                         int l = len - sizeof(*h);
+
+384                         if (h->nlmsg_type == NLMSG_ERROR) {
+385                                 struct nlmsgerr *err = (struct nlmsgerr*)NLMSG_DATA(h);
+386                                 if (l < sizeof(struct nlmsgerr)) {
+ ... nop ...
+388                                 } else {
+389                                         if (!err->error) {
+ ... nop ...
+392                                                 return 0;
 ```
-
-
-
