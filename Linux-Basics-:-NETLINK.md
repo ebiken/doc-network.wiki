@@ -51,7 +51,6 @@ struct nlmsghdr {
 
 #### nlmsg_type  
 There are 5 standard message types defined.  
-Individual IP services specify more message types. Some examples are notes later.
 
 ```C
 (linux/netlink.h)
@@ -68,6 +67,8 @@ Below are the major ones described in the RFC 3549.
   Signals an error containing nlmsgerr structure. This can be used as ACK with error = 0.
 - **NLMSG_DONE**
   Describes the end of multi-part message.
+
+Most of message types are specified by individual IP services. Below are some examples.  
 
 nlmsg_type example: specified by **NETLINK_ROUTE**
 ```C
