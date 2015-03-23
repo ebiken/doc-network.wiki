@@ -136,4 +136,48 @@ struct ifinfomsg {
         unsigned        ifi_change;             /* IFF_* change mask */
 };
 ```
-### IP Service Specific data in TLVs
+### IP Service Specific data in TLVs (attributes)
+At the end of the netlink message, there will be attributes specific to each IP services in TLV format.  
+
+Generic format of netlink attribute is defined as below.
+```C
+(include/linux/netlink.h)
+struct nlattr {
+        __u16           nla_len;
+        __u16           nla_type;
+};
+```
+
+Sometimes there could be Padding inserted to the attributes. Usually it'll be taken care by macro, but check alignments and padding if you face issue when parsing raw memory dump.
+
+```C
+(include/linux/netlink.h)
+/*
+ *  <------- NLA_HDRLEN ------> <-- NLA_ALIGN(payload)-->
+ * +---------------------+- - -+- - - - - - - - - -+- - -+
+ * |        Header       | Pad |     Payload       | Pad |
+ * |   (struct nlattr)   | ing |                   | ing |
+ * +---------------------+- - -+- - - - - - - - - -+- - -+
+ *  <-------------- nlattr->nla_len -------------->
+ */
+
+#define NLA_ALIGNTO             4
+#define NLA_ALIGN(len)          (((len) + NLA_ALIGNTO - 1) & ~(NLA_ALIGNTO - 1))
+#define NLA_HDRLEN              ((int) NLA_ALIGN(sizeof(struct nlattr)))
+```
+
+> When looking into iproute2 source code, you would find attribute format for rtnetlink which is defined as below. This is logically identical to `nlattr` above. 
+```C
+(include/linux/rtnetlink.h)
+struct rtattr {
+               unsigned short rta_len;    /* Length of option */
+               unsigned short rta_type;   /* Type of option */
+               /* Data follows */
+           };
+```
+
+#### Nested attributes
+Attributes could be in nested format. In such case the fist (outermost) 
+
+> (??? confirm it this is still valid ???) The pointer returned by nlmsg_attrdata() (See [core_msg_attr]) points to the first attribute header. Any subsequent attribute is accessed with the function nla_next() based on the previous header.
+
