@@ -25,7 +25,7 @@ Below are some examples related to networking.
 netlink message format
 ---
 netlink message consists from 3 blocks.
-- **Netlink message header** : General netlink header.  
+- **netlink message header** : General netlink header.  
 - **IP Service Template** : Format defined per nlmsg_type.  
 - **IP Service Specific data in TLVs** : Attributes dependent on IP Services?
 
@@ -42,8 +42,23 @@ struct nlmsghdr {
 };
 ```
 
-`nlmsg_type` are defined in 
+#### `nlmsg_type`  
+There are 5 standard message types defined.
+```C
+(linux/netlink.h)
+#define NLMSG_NOOP              0x1     /* Nothing.             */
+#define NLMSG_ERROR             0x2     /* Error                */
+#define NLMSG_DONE              0x3     /* End of a dump        */
+#define NLMSG_OVERRUN           0x4     /* Data lost            */
 
+#define NLMSG_MIN_TYPE          0x10    /* < 0x10: reserved control messages */
+```
+Below are the major ones described in the RFC 3549.
+- **NLMSG_NOOP**
+- **NLMSG_ERROR**
+  Signals an error containing nlmsgerr structure. This can be used as ACK with error = 0.
+- **NLMSG_DONE**
+  Describes the end of multi-part message.
 
 ### IP Service Template
 Example of ifinfomsg which is used for nlmsg_type = RTML_NEWLINK, RTML_DELLINK, RTM_GETLINK.
