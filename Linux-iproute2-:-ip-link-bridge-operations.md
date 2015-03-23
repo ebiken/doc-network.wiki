@@ -42,12 +42,10 @@ static int iplink_modify(int cmd, unsigned int flags, int argc, char **argv)
         memset(&req, 0, sizeof(req));
 ...
         req.n.nlmsg_len = NLMSG_LENGTH(sizeof(struct ifinfomsg));
-        req.n.nlmsg_flags = NLM_F_REQUEST|flags;
-        req.n.nlmsg_type = cmd;
+        req.n.nlmsg_flags = NLM_F_REQUEST|flags; // NLM_F_REQUEST|NLM_F_CREATE|NLM_F_EXCL
+        req.n.nlmsg_type = cmd;                  // RTM_NEWLINK
         req.i.ifi_family = preferred_family;
 ```
-NLM_F_REQUEST is added to the flags specified when iplink_modify() was called.
-As a result, nlmsg_flags will be `NLM_F_REQUEST|NLM_F_CREATE|NLM_F_EXCL`.
 
 **Parse command options calling `iplink_parse()`.**  
 ```C
