@@ -111,11 +111,12 @@ enum {
         __RTM_MAX,
 };
 ```
-> In the actual code, each follows with `#define RTM_XXX RTM_XXX` to auto assign number (enum) instead of manually typing `#define RTM_XXX 1` for all symbols.
+> In the actual code, each follows with `#define RTM_XXX RTM_XXX` to auto assign number (enum) instead of manually typing number `#define RTM_XXX 1` for all symbols.
 
 
 ### IP Service Template
-Example of ifinfomsg which is used for nlmsg_type = RTML_NEWLINK, RTML_DELLINK, RTM_GETLINK.
+IP Service Template is defined by each nlmsg_type.  
+Example of ifinfomsg which is used for nlmsg_type = RTM_NEWLINK, RTM_DELLINK, RTM_GETLINK.
 ```C
 ()
 struct ifinfomsg {
