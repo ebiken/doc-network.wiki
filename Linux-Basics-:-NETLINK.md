@@ -1,4 +1,10 @@
 > Based on linux kernel 4.0-rc2
+References
+---
+- Netlink Library (libnl) explanation
+http://www.infradead.org/~tgr/libnl/doc/core.html
+- 
+
 
 netlink socket
 ---
@@ -129,4 +135,3 @@ struct ifinfomsg {
 };
 ```
 ### IP Service Specific data in TLVs
-
