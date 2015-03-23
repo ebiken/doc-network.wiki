@@ -200,7 +200,7 @@ $2 = (struct link_util *) 0x667ca0 <bridge_link_util>
 ```C
 332         status = sendmsg(rtnl->fd, &msg, 0);
 ```
-- Note: `rtnl->fd` is defined in global scope as `&rth` and set via `rtnl_open()` in `main()`. `(iproute2/ip/ip.c) struct rtnl_handle rth = { .fd = -1 };`  
+> Note: `rtnl->fd` is defined in global scope as `&rth` and set via `rtnl_open()` in `main()`. `(iproute2/ip/ip.c) struct rtnl_handle rth = { .fd = -1 };`  
 
 **Receive message via `recvmsg()` and check for error.**  
 ```C
