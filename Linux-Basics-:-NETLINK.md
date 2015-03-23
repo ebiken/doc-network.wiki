@@ -5,7 +5,9 @@ Index
 - [References from external sites](#references-from-external-sites)
 - [netlink socket](#netlink-socket)
 - [netlink message format](#netlink-message-format)
-- [IP Service Specific data in TLVs (attributes)](#ip-service-specific-data-in-tlvs-attributes)
+ - [netlink message header](#netlink-message-header)
+ - [IP Service Template](#ip-service-template)
+ - [IP Service Specific data in TLVs (attributes)](#ip-service-specific-data-in-tlvs-attributes)
 
 References from external sites
 ---
