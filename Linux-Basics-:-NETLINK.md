@@ -45,7 +45,7 @@ netlink message consists from 3 blocks.
 - **IP Service Template** : Format defined per nlmsg_type.  
 - **IP Service Specific data in TLVs** : Attributes dependent on IP Services?
 
-### netlink message header.
+### netlink message header
 
 ```C
 (linux/netlink.h)
