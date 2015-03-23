@@ -6,10 +6,10 @@
 
 [iproute2 : ip and ip link overview](https://github.com/ebiken/doc-network/wiki/Linux-iproute2-:-ip-and-ip-link-overview)  
 [iproute2 : ip link bridge operations](https://github.com/ebiken/doc-network/wiki/Linux-iproute2-:-ip-link-bridge-operations)  
-> [Adding bridge (ip link add)](https://github.com/ebiken/doc-network/wiki/Linux-iproute2-:-Adding-bridge-(ip-link-add))  
-[Bringing bridge UP]()  
-[Adding interface to bridge]()  
-[Bringing interface UP]()  
+[* Adding bridge (ip link add)](https://github.com/ebiken/doc-network/wiki/Linux-iproute2-:-Adding-bridge-(ip-link-add))  
+[* Bringing bridge UP]()  
+[* Adding interface to bridge]()  
+[* Bringing interface UP]()  
 
 
 [Bridge : TODO](https://github.com/ebiken/doc-network/wiki/Linux-Bridge-:-TODO)  
