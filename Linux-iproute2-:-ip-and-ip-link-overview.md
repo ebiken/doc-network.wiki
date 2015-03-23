@@ -63,8 +63,30 @@ TYPE := { vlan | veth | vcan | dummy | ifb | macvlan | macvtap |
 Function called for each OBJECT are defined in `static const struct cmd {}`. (ip.c)  
 `do_cmd()` will be called when ip command is executed, and `dp_link` is called for `ip link` command where OBJECT is "link".  
 
+Note that `rtnl_open()` is called before `do_cmd()` to set `struct rtnl_handle rth { .fd } ` (&rth ~ global scope) will be set to be used when calling `sendmsg(rtnl->fd, &msg, 0);`.
+
 ```C
-(iproute2/ip.c)
+(iproute2/ip/ip.c)
+161 int main(int argc, char **argv)
+162 {
+...
+287
+288         if (rtnl_open(&rth, 0) < 0)
+289                 exit(1);
+290
+291         if (strlen(basename) > 2)
+292                 return do_cmd(basename+2, argc, argv);
+293
+294         if (argc > 1)
+295                 return do_cmd(argv[1], argc-1, argv+1);
+296
+297         rtnl_close(&rth);
+298         usage();
+299 }
+```
+
+```C
+(iproute2/ip/ip.c)
 static int do_cmd(const char *argv0, int argc, char **argv)
 {
         const struct cmd *c;
