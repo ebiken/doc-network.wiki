@@ -64,7 +64,7 @@ There are 5 standard message types defined.
 Below are the major ones described in the RFC 3549.
 - **NLMSG_NOOP**
 - **NLMSG_ERROR**
-  Signals an error containing nlmsgerr structure. This can be used as ACK by setting error code to 0.
+  Signals an error containing nlmsgerr structure. This can be used as ACK by setting error code to 0 and flag NLM_F_ACK.
 - **NLMSG_DONE**
   Describes the end of multi-part message.
 
