@@ -47,11 +47,14 @@ static int iplink_modify(int cmd, unsigned int flags, int argc, char **argv)
         req.i.ifi_family = preferred_family;
 ```
 
-`struct iplink_req` is netlink message which consists of 3 blocks.
+Resulting to:
+- req.n.nlmsg_flags = NLM_F_REQUEST|NLM_F_CREATE|NLM_F_EXCL
+- req.n.nlmsg_type  = RTM_NEWLINK
+
+Note: `struct iplink_req` is a netlink message which consists of 3 blocks.
 * nlmsghdr: netlink message header : General netlink header.
 * ifinfomsg : IP Service Template : Format defined per nlmsg_type.
 * buf[1024] : IP Service Specific data in TLVs (buffer to store Attributes)
-
 ```C
 struct iplink_req {
         struct nlmsghdr         n;
@@ -60,15 +63,12 @@ struct iplink_req {
 };
 ```
 
-- req.n.nlmsg_flags = NLM_F_REQUEST|NLM_F_CREATE|NLM_F_EXCL
-- req.n.nlmsg_type  = RTM_NEWLINK
-
 **Parse command options calling `iplink_parse()`.**  
 ```C
         ret = iplink_parse(argc, argv, &req, &name, &type, &link, &dev, &group, &index);
 ```
 - Values would be set to arguments (ex: &name, &type) as result of this call to be used later.
-- Nothing is set to buf
+- Nothing is set to `req.buf` at this moment.
 > There are some code in `iplink_parse()` which could set/add flags / attributes to req. However, nothing would be set/add for this case.
 
 
