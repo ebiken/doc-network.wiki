@@ -25,10 +25,9 @@ which will do below.
 
 - Create `struct iplink_req req` to store parameters when in rtnetlink message.
 - Parse command options calling `iplink_parse()`.
-- Add attribute to req: rta_type IFLA_IFNAME, data "br0".  
-(rta_type: rtnetlink attribute type)  
-- Add attribute to req: rta_type IFLA_INFO_KIND, data "bridge".
-- Call rtnl_talk(&rth, &req.n, 0, 0, NULL) to create new bridge link.
+- Add interface name "br0" as an attribute of req. `rta_type IFLA_IFNAME`
+- Add link type "bridge" as an attribute of req. `rta_type IFLA_INFO_KIND`
+- Call `rtnl_talk(&rth, &req.n, 0, 0, NULL)` to create a new bridge link.
 
 
 
