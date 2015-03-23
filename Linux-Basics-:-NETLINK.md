@@ -8,7 +8,7 @@ netlink_socket can be created using syntax below:
 netlink_family are defined in (linux/netlink.h) as NETLINK_xxx.
 Below are some examples related to networking.
 ```C
-(netlink.h)
+(linux/netlink.h)
 #define NETLINK_ROUTE           0       /* Routing/device hook     */
 #define NETLINK_SOCK_DIAG       4       /* socket monitoring       */
 #define NETLINK_NFLOG           5       /* netfilter/iptables ULOG */
@@ -30,7 +30,7 @@ Netlink message consists from 3 blocks.
 ### Netlink message header.
 
 ```C
-(netlink.h)
+(linux/netlink.h)
 struct nlmsghdr {
         __u32           nlmsg_len;      /* Length of message including header */
         __u16           nlmsg_type;     /* Message content */
@@ -46,6 +46,7 @@ struct nlmsghdr {
 ### IP Service Template
 Example of ifinfomsg which is used for nlmsg_type = RTML_NEWLINK, RTML_DELLINK, RTM_GETLINK.
 ```C
+()
 struct ifinfomsg {
         unsigned char   ifi_family;
         unsigned char   __ifi_pad;
