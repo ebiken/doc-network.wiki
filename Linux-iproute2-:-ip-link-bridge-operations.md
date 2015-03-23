@@ -114,7 +114,7 @@ You can find `0x4, 0x0, 0x12, 0x0` at tail of `req.buf` where:
 - `rta_len = 0x00 0x04 (4 bytes)`  
 - `rta_type = 0x00 0x12 (IFLA_LINKINFO)`  
 
-> Note both parameters are unsigned short in little endian order (x86).
+> Note both parameters are unsigned short in little endian order (x86), so bytes are swaped.
 
 Then follows adding IFLA_INFO_KIND attribute to the container.  
 
