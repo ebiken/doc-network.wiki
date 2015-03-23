@@ -2,8 +2,8 @@
 
 **Now looking into `ip link` operations related to bridge.**  
 
-Knowledge about netlink is required to understand this page.  
-Check [Linux Basics : NETLINK](https://github.com/ebiken/doc-network/wiki/Linux-Basics-:-NETLINK) for netlink topics related to iproute2 bridge operations.
+> Knowledge about netlink is required to understand this page.  
+> Check [Linux Basics : NETLINK](https://github.com/ebiken/doc-network/wiki/Linux-Basics-:-NETLINK) for netlink topics related to iproute2 bridge operations.
 
 Index
 ---
