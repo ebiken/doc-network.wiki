@@ -65,7 +65,8 @@ struct iplink_req {
 };
 ```
 
-**Parse command options calling `iplink_parse()`.**  
+### Parse command options calling `iplink_parse()`.
+
 ```C
 638         ret = iplink_parse(argc, argv, &req, &name, &type, &link, &dev, &group, &index);
 ```
@@ -74,7 +75,8 @@ struct iplink_req {
 > There are some code in `iplink_parse()` which could set/add flags / attributes to req. However, nothing would be set/add for this case.
 
 
-**Add interface name "br0" as an attribute of req. `rta_type IFLA_IFNAME`**  
+### Add interface name "br0" as an attribute of req. `rta_type IFLA_IFNAME`
+
 ```C
 704                     if (index == -1)
 705                             req.i.ifi_index = 0;
@@ -95,7 +97,7 @@ As a result, `req.buf` will be as follows.
 $15 = {0x8, 0x0, 0x3, 0x0, 0x62, 0x72, 0x30, 0x0 <repeats 1017 times>}
 ```
 
-**Add link type "bridge" as an attribute of req. `rta_type IFLA_INFO_KIND`**  
+### Add link type "bridge" as an attribute of req. `rta_type IFLA_INFO_KIND`
 
 First, **container attribute** IFLA_LINKINFO is added.
 
@@ -150,6 +152,7 @@ You can find `0x10, 0x0, 0x12, 0x0` in the middle where you can confirm rta_len 
 - `rta_type = 0x00 0x12 (IFLA_LINKINFO)`  
 
 > Note: It would go through below code path but would not be used. (used in if clause and would not step in)
+
 ```C
 738                             lu = get_link_kind(type);
 739                             iflatype = IFLA_INFO_DATA;
@@ -157,9 +160,8 @@ You can find `0x10, 0x0, 0x12, 0x0` in the middle where you can confirm rta_len 
 $2 = (struct link_util *) 0x667ca0 <bridge_link_util>
 ```
 
+### Call `rtnl_talk(&rth, &req.n, 0, 0, NULL)` to create a new bridge link.
 
-
-**Call `rtnl_talk(&rth, &req.n, 0, 0, NULL)` to create a new bridge link.**  
 ```C
 ```
 
