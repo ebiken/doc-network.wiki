@@ -22,14 +22,14 @@ Below are some examples related to networking.
 #define NETLINK_INET_DIAG       NETLINK_SOCK_DIAG
 ```
 
-Netlink message format
+netlink message format
 ---
-Netlink message consists from 3 blocks.
+netlink message consists from 3 blocks.
 - Netlink message header : General netlink header.  
 - IP Service Template : Format defined per nlmsg_type.  
 - IP Service Specific data in TLVs : Attributes dependent on IP Services?
 
-### Netlink message header.
+### netlink message header.
 
 ```C
 (linux/netlink.h)
