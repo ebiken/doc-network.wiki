@@ -95,6 +95,9 @@ $15 = {0x8, 0x0, 0x3, 0x0, 0x62, 0x72, 0x30, 0x0 <repeats 1017 times>}
 ```
 
 **Add link type "bridge" as an attribute of req. `rta_type IFLA_INFO_KIND`**  
+
+First, **container attribute** IFLA_LINKINFO is added.
+
 ```C
 719             if (type) {
 720                     struct rtattr *linkinfo;
@@ -103,27 +106,54 @@ $15 = {0x8, 0x0, 0x3, 0x0, 0x62, 0x72, 0x30, 0x0 <repeats 1017 times>}
 723
 724                     linkinfo = addattr_nest(&req.n, sizeof(req), IFLA_LINKINFO);
 ```
-
-First, **container attribute** IFLA_LINKINFO is added.
+```C
+(gdb) p/x req.buf
+$40 = {0x8, 0x0, 0x3, 0x0, 0x62, 0x72, 0x30, 0x0, 0x4, 0x0, 0x12, 0x0 <repeats 1013 times>}
+```
 You can find `0x4, 0x0, 0x12, 0x0` at tail of `req.buf` where:
 - `rta_len = 0x00 0x04 (4 bytes)`  
 - `rta_type = 0x00 0x12 (IFLA_LINKINFO)`  
 
 > Note both parameters are unsigned short in little endian order (x86).
 
-Then follows adding IFLA_INFO_KIND attribute to the container.
+Then follows adding IFLA_INFO_KIND attribute to the container.  
+
 ```C
 725                     addattr_l(&req.n, sizeof(req), IFLA_INFO_KIND, type,
 726                              strlen(type));
 ```
+```C
 (gdb) p/x req.buf
 $55 = {0x8, 0x0, 0x3, 0x0, 0x62, 0x72, 0x30, 0x0, 0x4, 0x0, 0x12, 0x0, 0xa, 0x0, 0x1, 0x0, 0x62, 0x72,
   0x69, 0x64, 0x67, 0x65, 0x0 <repeats 1002 times>}
+```
+You can find `0x4, 0x0, 0x12, 0x0,` (container) and `0xa, 0x0, 0x1, 0x0, 0x62, 0x72, 0x69, 0x64, 0x67, 0x65, 0x0` (newly added) at tail of `req.buf` where:
+- `rta_len  = 0x00 0x04 (4 bytes)`  
+- `rta_type = 0x00 0x12 (IFLA_LINKINFO)`  
+- `rta_len  = 0x00 0x0a (10 bytes)`
+- `rta_type = 0x00 0x01 (IFLA_INFO_KIND)`  
+- `data     = 0x62, 0x72, 0x69, 0x64, 0x67, 0x65` (bridge)
 
+Lastly, it will call `addattr_nest_end()` to adjust rta_len of the attribute container.
 
 ```C
+756                     addattr_nest_end(&req.n, linkinfo);
+```
+```C
 (gdb) p/x req.buf
-$40 = {0x8, 0x0, 0x3, 0x0, 0x62, 0x72, 0x30, 0x0, 0x4, 0x0, 0x12, 0x0 <repeats 1013 times>}
+$66 = {0x8, 0x0, 0x3, 0x0, 0x62, 0x72, 0x30, 0x0, 0x10, 0x0, 0x12, 0x0, 0xa, 0x0, 0x1, 0x0, 0x62,
+  0x72, 0x69, 0x64, 0x67, 0x65, 0x0 <repeats 1002 times>}
+```
+You can find `0x10, 0x0, 0x12, 0x0` in the middle where you can confirm rta_len changed from 4 to 16 (0x10).
+- `rta_len  = 0x00 0x10 (16 bytes)` (includes padding for 4 byte alignment)
+- `rta_type = 0x00 0x12 (IFLA_LINKINFO)`  
+
+> Note: It would go through below code path but would not be used. (used in if clause and would not step in)
+```C
+738                             lu = get_link_kind(type);
+739                             iflatype = IFLA_INFO_DATA;
+(gdb) p lu
+$2 = (struct link_util *) 0x667ca0 <bridge_link_util>
 ```
 
 
