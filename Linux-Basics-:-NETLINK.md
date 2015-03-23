@@ -1,7 +1,8 @@
 > Based on linux kernel 4.0-rc2
 
-References
+References from external sites.
 ---
+http://www.infradead.org/~tgr/libnl/
 - [Netlink Library (libnl) explanation](http://www.infradead.org/~tgr/libnl/)
 - [Core Library Developer's Guide](http://www.infradead.org/~tgr/libnl/doc/core.html)
 - [Routing Library Developer's Guide](http://www.infradead.org/~tgr/libnl/doc/route.html)
