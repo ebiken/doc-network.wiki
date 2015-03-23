@@ -178,6 +178,36 @@ struct rtattr {
 ```
 
 #### Nested attributes
-Attributes could be in nested format. In such case the fist (outermost) 
+Attributes could be in nested format called as "container" attribute. In such case, the fist (outermost) attribute header will hold length of entire set of attributes.
 
-> (??? confirm it this is still valid ???) The pointer returned by nlmsg_attrdata() (See [core_msg_attr]) points to the first attribute header. Any subsequent attribute is accessed with the function nla_next() based on the previous header.
+As an example, below is nested attributes used when adding bridge (br0) from iproute2 ip command.
+```C
+(gdb) ptype req
+type = struct iplink_req {
+    struct nlmsghdr n;  // netlink message header
+    struct ifinfomsg i; // IP Service Template
+    char buf[1024];     // Attributes
+}
+
+(gdb) p req
+$1 = {n = {nlmsg_len = 56, nlmsg_type = 16, nlmsg_flags = 1537, nlmsg_seq = 0, nlmsg_pid = 0}, i = {
+    ifi_family = 0 '\000', __ifi_pad = 0 '\000', ifi_type = 0, ifi_index = 0, ifi_flags = 0,
+    ifi_change = 0},
+  buf = "\b\000\003\000br0\000\020\000\022\000\n\000\001\000bridge", '\000' <repeats 1001 times>}
+
+(gdb) p/x req.buf
+$5 = {0x8, 0x0, 0x3, 0x0, 0x62, 0x72, 0x30, 0x0, 0x10, 0x0, 0x12, 0x0, 0xa, 0x0, 0x1, 0x0, 0x62, 0x72,
+  0x69, 0x64, 0x67, 0x65, 0x0 <repeats 1002 times>}
+
+/* Parsing buf which is attribute data */
+0x8, 0x0, rta_len   = 0x0008
+0x3, 0x0, rta_type  = IFLA_IFNAME (0x0003)
+0x62, 0x72, 0x30, 0x0, b,r,0,NULL
+# Nested rta:
+0x10, 0x0, rta_len  = 0x0010 (16)
+0x12, 0x0, rta_type = IFLA_LINKINFO (0x0012) 
+  0xa, 0x0, rta_len   = 0x000a (10)
+  0x1, 0x0, rta_type  = IFLA_INFO_KIND (0x0001)
+  0x62, 0x72, 0x69, 0x64, 0x67, 0x65, = b,r,i,d,g,e
+  0x00 0x00 // ?? padding ??
+```
