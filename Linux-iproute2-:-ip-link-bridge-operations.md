@@ -2,9 +2,6 @@
 
 **Now looking into `ip link` operations related to bridge.**  
 
-> Knowledge about netlink is required to understand this page.  
-> Check [Linux Basics : NETLINK](https://github.com/ebiken/doc-network/wiki/Linux-Basics-:-NETLINK) for netlink topics related to iproute2 bridge operations.
-
 Index
 ---
 - [Adding bridge](https://github.com/ebiken/doc-network/wiki/Linux-iproute2-:-Adding-bridge-(ip-link-add))
@@ -16,3 +13,5 @@ Index
 - [Bringing interface UP](https://github.com/ebiken/doc-network/wiki/Linux-iproute2-:-Bringing-interface-UP-(ip-link-set)).
  : `ip link set dev eth1 up`
 
+> Knowledge about netlink is required to understand this section.  
+> Check [Linux Basics : NETLINK](https://github.com/ebiken/doc-network/wiki/Linux-Basics-:-NETLINK) for netlink topics related to iproute2 bridge operations.
