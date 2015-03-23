@@ -62,7 +62,7 @@ Below are the major ones described in the RFC 3549.
 - **NLMSG_DONE**
   Describes the end of multi-part message.
 
-nlmsg_type specified by NETLINK_ROUTE.
+nlmsg_type example: specified by **NETLINK_ROUTE**
 ```C
 (linux/rtnetlink.h)
 enum {
