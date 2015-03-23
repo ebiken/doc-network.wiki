@@ -155,7 +155,7 @@ $2 = (struct link_util *) 0x667ca0 <bridge_link_util>
 
 `rtnl_talk()` is part of libnetlink lib and wrapper doing below.
 - Create message (iovec, msghdr) and set netlink addr.  
-- Set squence numb. Flag NLM_F_ACK to receive ACK.  
+- Set sequence num. Flag NLM_F_ACK to receive ACK.  
 - Send netlink message via `sendmsg()`.  
 - Receive message via `recvmsg()` and check for error.
 
@@ -188,7 +188,7 @@ $2 = (struct link_util *) 0x667ca0 <bridge_link_util>
 ```
 - peer / groups = 0 from `rtnl_talk()` arguments.
 
-**Set squence numb. Flag NLM_F_ACK to receive ACK.**  
+**Set sequence num. Flag NLM_F_ACK to receive ACK.**  
 ```C
 (iproute2/lib/libnetlink.c)
 327         n->nlmsg_seq = seq = ++rtnl->seq;
