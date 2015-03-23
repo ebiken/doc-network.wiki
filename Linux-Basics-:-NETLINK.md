@@ -25,9 +25,9 @@ Below are some examples related to networking.
 netlink message format
 ---
 netlink message consists from 3 blocks.
-- Netlink message header : General netlink header.  
-- IP Service Template : Format defined per nlmsg_type.  
-- IP Service Specific data in TLVs : Attributes dependent on IP Services?
+- **Netlink message header** : General netlink header.  
+- **IP Service Template** : Format defined per nlmsg_type.  
+- **IP Service Specific data in TLVs** : Attributes dependent on IP Services?
 
 ### netlink message header.
 
