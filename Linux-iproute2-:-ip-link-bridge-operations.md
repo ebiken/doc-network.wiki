@@ -29,10 +29,44 @@ which will do below.
 - Add link type "bridge" as an attribute of req. `rta_type IFLA_INFO_KIND`
 - Call `rtnl_talk(&rth, &req.n, 0, 0, NULL)` to create a new bridge link.
 
+Let's look into the source code fragments which are doing above.  
+
+> Source code from (iproute2/ip/iplink.c) if not specified.
+
+**Create `struct iplink_req req`:**  
+```C
+static int iplink_modify(int cmd, unsigned int flags, int argc, char **argv)
+{
+...
+        struct iplink_req req;
+        memset(&req, 0, sizeof(req));
+...
+        req.n.nlmsg_len = NLMSG_LENGTH(sizeof(struct ifinfomsg));
+        req.n.nlmsg_flags = NLM_F_REQUEST|flags;
+        req.n.nlmsg_type = cmd;
+        req.i.ifi_family = preferred_family;
+```
+NLM_F_REQUEST is added to the flags specified when iplink_modify() was called.
+As a result, nlmsg_flags will be `NLM_F_REQUEST|NLM_F_CREATE|NLM_F_EXCL`.
+
+**Parse command options calling `iplink_parse()`.**  
+```C
+
+```
+
+**Add interface name "br0" as an attribute of req. `rta_type IFLA_IFNAME`**  
+```C
+```
+
+**Add link type "bridge" as an attribute of req. `rta_type IFLA_INFO_KIND`**  
+```C
+```
+
+**Call `rtnl_talk(&rth, &req.n, 0, 0, NULL)` to create a new bridge link.**  
+```C
+```
 
 
-
-** TODO TODO TODO TODO TODO **
 
 Bringing bridge UP
 ---
