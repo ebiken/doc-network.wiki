@@ -1,0 +1,155 @@
+Adding bridge
+---
+Command to add bridge is as follows.  
+`ip link add name br0 type bridge`  
+
+When this command is executed, `do_iplink()` will call  
+`iplink_modify(RTM_NEWLINK, NLM_F_CREATE|NLM_F_EXCL, argc-1, argv+1);`  
+which will do below.
+
+- Create `struct iplink_req req` to store parameters when in rtnetlink message.
+- Parse command options calling `iplink_parse()`.
+- Add interface name "br0" as an attribute of req. `rta_type IFLA_IFNAME`
+- Add link type "bridge" as an attribute of req. `rta_type IFLA_INFO_KIND`
+- Call `rtnl_talk(&rth, &req.n, 0, 0, NULL)` to create a new bridge link.
+
+Let's look into the source code fragments which are doing above.  
+
+> Source code from (iproute2/ip/iplink.c) if not specified.
+> $ git describe : v3.19.0-42-g36324eb (iproute2)
+
+### Create `struct iplink_req req`:
+
+```C
+618 static int iplink_modify(int cmd, unsigned int flags, int argc, char **argv)
+619 {
+...
+628         struct iplink_req req;
+631         memset(&req, 0, sizeof(req));
+...
+633         req.n.nlmsg_len = NLMSG_LENGTH(sizeof(struct ifinfomsg));
+634         req.n.nlmsg_flags = NLM_F_REQUEST|flags;
+635         req.n.nlmsg_type = cmd;
+636         req.i.ifi_family = preferred_family;
+```
+
+Resulting to:
+- req.n.nlmsg_flags = NLM_F_REQUEST|NLM_F_CREATE|NLM_F_EXCL
+- req.n.nlmsg_type  = RTM_NEWLINK
+
+Note: `struct iplink_req` is a netlink message which consists of 3 blocks.
+* nlmsghdr: netlink message header : General netlink header.
+* ifinfomsg : IP Service Template : Format defined per nlmsg_type.
+* buf[1024] : IP Service Specific data in TLVs (buffer to store Attributes)
+```C
+struct iplink_req {
+        struct nlmsghdr         n;
+        struct ifinfomsg        i;
+        char                    buf[1024];
+};
+```
+
+### Parse command options calling `iplink_parse()`.
+
+```C
+638         ret = iplink_parse(argc, argv, &req, &name, &type, &link, &dev, &group, &index);
+```
+- Values would be set to arguments (ex: &name, &type) as result of this call to be used later.
+- Nothing is set to `req.buf` at this moment.
+> There are some code in `iplink_parse()` which could set/add flags / attributes to req. However, nothing would be set/add for this case.
+
+
+### Add interface name "br0" as an attribute of req. `rta_type IFLA_IFNAME`
+
+```C
+704                     if (index == -1)
+705                             req.i.ifi_index = 0;
+... nop ...
+710             if (name) {
+711                     len = strlen(name) + 1;
+... nop ...
+716                     addattr_l(&req.n, sizeof(req), IFLA_IFNAME, name, len);
+717             }
+```
+addattr_l() will add attribute with:
+- rta_type = IFLA_IFNAME (0x03)
+- rta_len  = 8 (len = 4 + attribute header)
+- data = br0 (4 bytes: 0x62 0x72 0x30 0x00)
+As a result, `req.buf` will be as follows.
+```C
+(gdb) p/x req.buf
+$15 = {0x8, 0x0, 0x3, 0x0, 0x62, 0x72, 0x30, 0x0 <repeats 1017 times>}
+```
+
+### Add link type "bridge" as an attribute of req. `rta_type IFLA_INFO_KIND`
+
+First, **container attribute** IFLA_LINKINFO is added.
+
+```C
+719             if (type) {
+720                     struct rtattr *linkinfo;
+721                     char slavebuf[128], *ulinep = strchr(type, '_');
+722                     int iflatype;
+723
+724                     linkinfo = addattr_nest(&req.n, sizeof(req), IFLA_LINKINFO);
+```
+```C
+(gdb) p/x req.buf
+$40 = {0x8, 0x0, 0x3, 0x0, 0x62, 0x72, 0x30, 0x0, 0x4, 0x0, 0x12, 0x0 <repeats 1013 times>}
+```
+You can find `0x4, 0x0, 0x12, 0x0` at tail of `req.buf` where:
+- `rta_len = 0x00 0x04 (4 bytes)`  
+- `rta_type = 0x00 0x12 (IFLA_LINKINFO)`  
+
+> Note both parameters are unsigned short in little endian order (x86), so bytes are swaped.
+
+Then follows adding IFLA_INFO_KIND attribute to the container.  
+
+```C
+725                     addattr_l(&req.n, sizeof(req), IFLA_INFO_KIND, type,
+726                              strlen(type));
+```
+```C
+(gdb) p/x req.buf
+$55 = {0x8, 0x0, 0x3, 0x0, 0x62, 0x72, 0x30, 0x0, 0x4, 0x0, 0x12, 0x0, 0xa, 0x0, 0x1, 0x0, 0x62, 0x72,
+  0x69, 0x64, 0x67, 0x65, 0x0 <repeats 1002 times>}
+```
+You can find `0x4, 0x0, 0x12, 0x0,` (container) and `0xa, 0x0, 0x1, 0x0, 0x62, 0x72, 0x69, 0x64, 0x67, 0x65, 0x0` (newly added) at tail of `req.buf` where:
+- `rta_len  = 0x00 0x04 (4 bytes)`  
+- `rta_type = 0x00 0x12 (IFLA_LINKINFO)`  
+- `rta_len  = 0x00 0x0a (10 bytes)`
+- `rta_type = 0x00 0x01 (IFLA_INFO_KIND)`  
+- `data     = 0x62, 0x72, 0x69, 0x64, 0x67, 0x65` (bridge)
+
+Lastly, it will call `addattr_nest_end()` to adjust rta_len of the attribute container.
+
+```C
+756                     addattr_nest_end(&req.n, linkinfo);
+```
+```C
+(gdb) p/x req.buf
+$66 = {0x8, 0x0, 0x3, 0x0, 0x62, 0x72, 0x30, 0x0, 0x10, 0x0, 0x12, 0x0, 0xa, 0x0, 0x1, 0x0, 0x62,
+  0x72, 0x69, 0x64, 0x67, 0x65, 0x0 <repeats 1002 times>}
+```
+You can find `0x10, 0x0, 0x12, 0x0` in the middle where you can confirm rta_len changed from 4 to 16 (0x10).
+- `rta_len  = 0x00 0x10 (16 bytes)` (including padding to adjust to 4 byte alignment)
+- `rta_type = 0x00 0x12 (IFLA_LINKINFO)`  
+
+> Note: It would go through below code path but would not be used. (used in if clause and would not step in)
+
+```C
+738                             lu = get_link_kind(type);
+739                             iflatype = IFLA_INFO_DATA;
+(gdb) p lu
+$2 = (struct link_util *) 0x667ca0 <bridge_link_util>
+```
+
+### Call `rtnl_talk(&rth, &req.n, 0, 0, NULL)` to create a new bridge link.
+
+```C
+    763         if (rtnl_talk(&rth, &req.n, 0, 0, NULL) < 0)
+    764                 exit(2);
+    765
+    766         return 0;
+    767 }
+```
