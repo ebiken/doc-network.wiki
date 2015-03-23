@@ -46,6 +46,20 @@ static int iplink_modify(int cmd, unsigned int flags, int argc, char **argv)
         req.n.nlmsg_type = cmd;
         req.i.ifi_family = preferred_family;
 ```
+
+`struct iplink_req` is netlink message which consists of 3 blocks.
+* nlmsghdr: netlink message header : General netlink header.
+* ifinfomsg : IP Service Template : Format defined per nlmsg_type.
+* buf[1024] : IP Service Specific data in TLVs (buffer to store Attributes)
+
+```C
+struct iplink_req {
+        struct nlmsghdr         n;
+        struct ifinfomsg        i;
+        char                    buf[1024];
+};
+```
+
 - req.n.nlmsg_flags = NLM_F_REQUEST|NLM_F_CREATE|NLM_F_EXCL
 - req.n.nlmsg_type  = RTM_NEWLINK
 
@@ -53,8 +67,9 @@ static int iplink_modify(int cmd, unsigned int flags, int argc, char **argv)
 ```C
         ret = iplink_parse(argc, argv, &req, &name, &type, &link, &dev, &group, &index);
 ```
-- Values would be set to arguments (ex: &name, &type) as result of this call to be used later in this function.
-- There are some code in `iplink_parse()` which could set/add flags / attributes to req. However, nothing would be set/add for this case.
+- Values would be set to arguments (ex: &name, &type) as result of this call to be used later.
+- Nothing is set to buf
+> There are some code in `iplink_parse()` which could set/add flags / attributes to req. However, nothing would be set/add for this case.
 
 
 **Add interface name "br0" as an attribute of req. `rta_type IFLA_IFNAME`**  
