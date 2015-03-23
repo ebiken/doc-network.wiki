@@ -153,3 +153,62 @@ $2 = (struct link_util *) 0x667ca0 <bridge_link_util>
     766         return 0;
     767 }
 ```
+
+`rtnl_talk()` is part of libnetlink lib and wrapper doing below.
+- Create message (iovec, msghdr) and set netlink addr.  
+- Set flag NLM_F_ACK to receive ACK.  
+- Send netlink message via `sendmsg()`.  
+- Receive message via `recvmsg()` and check for error.
+
+Note: `&rth` is defined in global scope and set via `rtnl_open()` in `main()`.  
+```C
+(iproute2/ip/ip.c)
+struct rtnl_handle rth = { .fd = -1 };
+```
+
+**Create message (iovec, msghdr) and set netlink addr.**  
+```C
+303 int rtnl_talk(struct rtnl_handle *rtnl, struct nlmsghdr *n, pid_t peer,
+304               unsigned groups, struct nlmsghdr *answer)
+305 {
+306         int status;
+307         unsigned seq;
+308         struct nlmsghdr *h;
+309         struct sockaddr_nl nladdr;
+310         struct iovec iov = {
+311                 .iov_base = (void*) n,
+312                 .iov_len = n->nlmsg_len
+313         };
+314         struct msghdr msg = {
+315                 .msg_name = &nladdr,
+316                 .msg_namelen = sizeof(nladdr),
+317                 .msg_iov = &iov,
+318                 .msg_iovlen = 1,
+319         };
+320         char   buf[16384];
+321
+322         memset(&nladdr, 0, sizeof(nladdr));
+323         nladdr.nl_family = AF_NETLINK;
+324         nladdr.nl_pid = peer;
+325         nladdr.nl_groups = groups;
+```
+- peer / groups = 0 from `rtnl_talk()` arguments.
+
+
+**Set flag NLM_F_ACK to receive ACK.**  
+```C
+
+```
+
+**Send netlink message via `sendmsg()`.**  
+```C
+
+```
+
+**Receive message via `recvmsg()` and check for error.**  
+```C
+
+```
+
+
+
