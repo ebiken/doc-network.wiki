@@ -1,31 +1,15 @@
 Linux Basics : NETLINK
 
-Netlink message format
+netlink socket
 ---
+netlink_socket can be created using syntax below:  
+`netlink_socket = socket(AF_NETLINK, socket_type, netlink_family);`  
 
-Netlink message cosists from 3 blocks.
-- Netlink message header  
-  General netlink header.  
-- IP Service Template  
-  Format defined per nlmsg_type.  
-- IP Service Specific data in TLVs
-  Attributes dependent on IP Services?
+netlink_family are defined in (linux/netlink.h) as NETLINK_xxx.
 
-### Netlink message header.
-
-```C
-struct nlmsghdr {
-        __u32           nlmsg_len;      /* Length of message including header */
-        __u16           nlmsg_type;     /* Message content */
-        __u16           nlmsg_flags;    /* Additional flags */
-        __u32           nlmsg_seq;      /* Sequence number */
-        __u32           nlmsg_pid;      /* Sending process port ID */
-};
-```
-
-`nlmsg_type` are defined in (netlink.h) as NETLINK_xxx.
 Below are some examples related to networking.
 ```C
+(netlink.h)
 #define NETLINK_ROUTE           0       /* Routing/device hook                          */
 #define NETLINK_SOCK_DIAG       4       /* socket monitoring                            */
 #define NETLINK_NFLOG           5       /* netfilter/iptables ULOG */
@@ -36,6 +20,29 @@ Below are some examples related to networking.
 #define NETLINK_GENERIC         16
 #define NETLINK_INET_DIAG       NETLINK_SOCK_DIAG
 ```
+
+Netlink message format
+---
+Netlink message consists from 3 blocks.
+- Netlink message header : General netlink header.  
+- IP Service Template : Format defined per nlmsg_type.  
+- IP Service Specific data in TLVs : Attributes dependent on IP Services?
+
+### Netlink message header.
+
+```C
+(netlink.h)
+struct nlmsghdr {
+        __u32           nlmsg_len;      /* Length of message including header */
+        __u16           nlmsg_type;     /* Message content */
+        __u16           nlmsg_flags;    /* Additional flags */
+        __u32           nlmsg_seq;      /* Sequence number */
+        __u32           nlmsg_pid;      /* Sending process port ID */
+};
+```
+
+`nlmsg_type` are defined in 
+
 
 ### IP Service Template
 Example of ifinfomsg which is used for nlmsg_type = RTML_NEWLINK, RTML_DELLINK, RTM_GETLINK.
