@@ -163,9 +163,12 @@ $2 = (struct link_util *) 0x667ca0 <bridge_link_util>
 ### Call `rtnl_talk(&rth, &req.n, 0, 0, NULL)` to create a new bridge link.
 
 ```C
+    763         if (rtnl_talk(&rth, &req.n, 0, 0, NULL) < 0)
+    764                 exit(2);
+    765
+    766         return 0;
+    767 }
 ```
-
-
 
 Bringing bridge UP
 ---
