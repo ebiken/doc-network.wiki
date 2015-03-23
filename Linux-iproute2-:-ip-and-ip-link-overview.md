@@ -155,4 +155,4 @@ If COMMAND was "help", then `do_help(argc-1, argv+1)` will be called to show ava
 }
 ```
 
-### EOF
+[Next: Linux iproute2 : ip link bridge operations](https://github.com/ebiken/doc-network/wiki/Linux-iproute2-:-ip-)link-bridge-operations
