@@ -1,4 +1,4 @@
-Linux Basics : NETLINK
+> Based on linux kernel 4.0-rc2
 
 netlink socket
 ---
@@ -42,8 +42,10 @@ struct nlmsghdr {
 };
 ```
 
-#### `nlmsg_type`  
-There are 5 standard message types defined.
+#### nlmsg_type  
+There are 5 standard message types defined.  
+Individual IP services specify more message types. Some examples are notes later.
+
 ```C
 (linux/netlink.h)
 #define NLMSG_NOOP              0x1     /* Nothing.             */
@@ -59,6 +61,58 @@ Below are the major ones described in the RFC 3549.
   Signals an error containing nlmsgerr structure. This can be used as ACK with error = 0.
 - **NLMSG_DONE**
   Describes the end of multi-part message.
+
+nlmsg_type specified by NETLINK_ROUTE.
+```C
+(linux/rtnetlink.h)
+enum {
+        RTM_BASE        = 16,
+        RTM_NEWLINK     = 16,
+        RTM_DELLINK,
+        RTM_GETLINK,
+        RTM_SETLINK,
+        RTM_NEWADDR     = 20,
+        RTM_DELADDR,
+        RTM_GETADDR,
+        RTM_NEWROUTE    = 24,
+        RTM_DELROUTE,
+        RTM_GETROUTE,
+        RTM_NEWNEIGH    = 28,
+        RTM_DELNEIGH,
+        RTM_GETNEIGH,
+        RTM_NEWRULE     = 32,
+        RTM_DELRULE,
+        RTM_GETRULE,
+        RTM_NEWQDISC    = 36,
+        RTM_DELQDISC,
+        RTM_GETQDISC,
+        RTM_NEWTCLASS   = 40,
+        RTM_DELTCLASS,
+        RTM_GETTCLASS,
+        RTM_NEWTFILTER  = 44,
+        RTM_DELTFILTER,
+        RTM_GETTFILTER,
+        RTM_NEWACTION   = 48,
+        RTM_DELACTION,
+        RTM_GETACTION,
+        RTM_NEWPREFIX   = 52,
+        RTM_GETMULTICAST = 58,
+        RTM_GETANYCAST  = 62,
+        RTM_NEWNEIGHTBL = 64,
+        RTM_GETNEIGHTBL = 66,
+        RTM_SETNEIGHTBL,
+        RTM_NEWNDUSEROPT = 68,
+        RTM_NEWADDRLABEL = 72,
+        RTM_DELADDRLABEL,
+        RTM_GETADDRLABEL,
+        RTM_GETDCB = 78,
+        RTM_SETDCB,
+        RTM_GETMDB = 86,
+        __RTM_MAX,
+};
+```
+> In the actual code, each follows with `#define RTM_XXX RTM_XXX` to auto assign number (enum) instead of manually typing `#define RTM_XXX 1` for all symbols.
+
 
 ### IP Service Template
 Example of ifinfomsg which is used for nlmsg_type = RTML_NEWLINK, RTML_DELLINK, RTM_GETLINK.
