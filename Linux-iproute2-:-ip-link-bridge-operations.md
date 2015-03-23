@@ -9,55 +9,10 @@ Index
 ---
 - [Adding bridge](https://github.com/ebiken/doc-network/wiki/Linux-iproute2-:-Adding-bridge-(ip-link-add))
  : `ip link add name br0 type bridge`
-- [Bringing bridge UP]()
+- [Bringing bridge UP](https://github.com/ebiken/doc-network/wiki/Linux-iproute2-:-Bringing-bridge-UP-(ip-link-set))
  : `ip link set dev br0 up`
-- [Adding interface to bridge]()
+- [Adding interface to bridge](https://github.com/ebiken/doc-network/wiki/Linux-iproute2-:-Adding-interface-to-bridge-(ip-link-set))
  : `ip link set dev eth1 master br0`
-- [Bringing interface UP]().
+- [Bringing interface UP](https://github.com/ebiken/doc-network/wiki/Linux-iproute2-:-Bringing-interface-UP-(ip-link-set)).
  : `ip link set dev eth1 up`
 
-
-Bringing bridge UP
----
-Command to bring bridge UP is as follows.  
-`ip link set dev br0 up`  
-  
-When this command is executed,  
-`iplink_modify(RTM_NEWLINK, 0, argc-1, argv+1);`  
-is called from `do_iplink()`.  
-
-a
-a
-a
-a
-a
-
-Adding interface to bridge
----
-Command to add bridge is as follows.  
-`ip link set dev eth1 master br0`  
-  
-When this command is executed,  
-`iplink_modify(RTM_NEWLINK, 0, argc-1, argv+1);`  
-is called from `do_iplink()`.  
-
-a
-a
-a
-a
-
-Bringing interface UP
----
-Command to add bridge is as follows.  
-`ip link set dev eth1 up`  
-
-  
-When this command is executed,  
-`iplink_modify(RTM_NEWLINK, 0, argc-1, argv+1);`  
-is called from `do_iplink()`.  
-
-a
-a
-a
-a
-a
