@@ -1,4 +1,4 @@
-[Previous: Linux iproute2 : ip and ip link overview](https://github.com/ebiken/doc-network/wiki/Linux-iproute2-:-ip-and-ip-link-overview)
+\[ [Previous: Linux iproute2 : ip and ip link overview](https://github.com/ebiken/doc-network/wiki/Linux-iproute2-:-ip-and-ip-link-overview) \]
 
 **Now looking into `ip link` operations related to bridge.**  
 
