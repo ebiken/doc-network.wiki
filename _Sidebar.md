@@ -7,9 +7,9 @@
 [iproute2 : ip and ip link overview](https://github.com/ebiken/doc-network/wiki/Linux-iproute2-:-ip-and-ip-link-overview)  
 [iproute2 : ip link bridge operations](https://github.com/ebiken/doc-network/wiki/Linux-iproute2-:-ip-link-bridge-operations)  
 [* Adding bridge (ip link add)](https://github.com/ebiken/doc-network/wiki/Linux-iproute2-:-Adding-bridge-(ip-link-add))  
-[* Bringing bridge UP]()  
-[* Adding interface to bridge]()  
-[* Bringing interface UP]()  
+[* Bringing bridge UP](https://github.com/ebiken/doc-network/wiki/Linux-iproute2-:-Bringing-bridge-UP-(ip-link-set))  
+[* Adding interface to bridge](https://github.com/ebiken/doc-network/wiki/Linux-iproute2-:-Adding-interface-to-bridge-(ip-link-set))  
+[* Bringing interface UP](https://github.com/ebiken/doc-network/wiki/Linux-iproute2-:-Bringing-interface-UP-(ip-link-set))  
 
 
 [Bridge : TODO](https://github.com/ebiken/doc-network/wiki/Linux-Bridge-:-TODO)  
