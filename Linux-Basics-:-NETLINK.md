@@ -166,7 +166,8 @@ Sometimes there could be Padding inserted to the attributes. Usually it'll be ta
 #define NLA_HDRLEN              ((int) NLA_ALIGN(sizeof(struct nlattr)))
 ```
 
-> When looking into iproute2 source code, you would find attribute format for rtnetlink which is defined as below. This is logically identical to `nlattr` above. 
+Sometimes attribute structure is defined specific to netlink_family (or maybe IP Service. not confirmed).  
+For example, When looking into iproute2 source code, you would find attribute format for rtnetlink which is defined as below. This is logically identical to `nlattr` above. 
 ```C
 (include/linux/rtnetlink.h)
 struct rtattr {
@@ -180,4 +181,3 @@ struct rtattr {
 Attributes could be in nested format. In such case the fist (outermost) 
 
 > (??? confirm it this is still valid ???) The pointer returned by nlmsg_attrdata() (See [core_msg_attr]) points to the first attribute header. Any subsequent attribute is accessed with the function nla_next() based on the previous header.
-
