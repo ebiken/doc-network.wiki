@@ -32,19 +32,20 @@ which will do below.
 Let's look into the source code fragments which are doing above.  
 
 > Source code from (iproute2/ip/iplink.c) if not specified.
+> $ git describe : v3.19.0-42-g36324eb (iproute2)
 
 **Create `struct iplink_req req`:**  
 ```C
-static int iplink_modify(int cmd, unsigned int flags, int argc, char **argv)
-{
+618 static int iplink_modify(int cmd, unsigned int flags, int argc, char **argv)
+619 {
 ...
-        struct iplink_req req;
-        memset(&req, 0, sizeof(req));
+628         struct iplink_req req;
+631         memset(&req, 0, sizeof(req));
 ...
-        req.n.nlmsg_len = NLMSG_LENGTH(sizeof(struct ifinfomsg));
-        req.n.nlmsg_flags = NLM_F_REQUEST|flags;
-        req.n.nlmsg_type = cmd;
-        req.i.ifi_family = preferred_family;
+633         req.n.nlmsg_len = NLMSG_LENGTH(sizeof(struct ifinfomsg));
+634         req.n.nlmsg_flags = NLM_F_REQUEST|flags;
+635         req.n.nlmsg_type = cmd;
+636         req.i.ifi_family = preferred_family;
 ```
 
 Resulting to:
@@ -65,7 +66,7 @@ struct iplink_req {
 
 **Parse command options calling `iplink_parse()`.**  
 ```C
-        ret = iplink_parse(argc, argv, &req, &name, &type, &link, &dev, &group, &index);
+638         ret = iplink_parse(argc, argv, &req, &name, &type, &link, &dev, &group, &index);
 ```
 - Values would be set to arguments (ex: &name, &type) as result of this call to be used later.
 - Nothing is set to `req.buf` at this moment.
@@ -74,11 +75,58 @@ struct iplink_req {
 
 **Add interface name "br0" as an attribute of req. `rta_type IFLA_IFNAME`**  
 ```C
+704                     if (index == -1)
+705                             req.i.ifi_index = 0;
+... nop ...
+710             if (name) {
+711                     len = strlen(name) + 1;
+... nop ...
+716                     addattr_l(&req.n, sizeof(req), IFLA_IFNAME, name, len);
+717             }
+```
+addattr_l() will add attribute with:
+- rta_type = IFLA_IFNAME (0x03)
+- rta_len  = 8 (len = 4 + attribute header)
+- data = br0 (4 bytes: 0x62 0x72 0x30 0x00)
+As a result, `req.buf` will be as follows.
+```C
+(gdb) p/x req.buf
+$15 = {0x8, 0x0, 0x3, 0x0, 0x62, 0x72, 0x30, 0x0 <repeats 1017 times>}
 ```
 
 **Add link type "bridge" as an attribute of req. `rta_type IFLA_INFO_KIND`**  
 ```C
+719             if (type) {
+720                     struct rtattr *linkinfo;
+721                     char slavebuf[128], *ulinep = strchr(type, '_');
+722                     int iflatype;
+723
+724                     linkinfo = addattr_nest(&req.n, sizeof(req), IFLA_LINKINFO);
 ```
+
+First, **container attribute** IFLA_LINKINFO is added.
+You can find `0x4, 0x0, 0x12, 0x0` at tail of `req.buf` where:
+- `rta_len = 0x00 0x04 (4 bytes)`  
+- `rta_type = 0x00 0x12 (IFLA_LINKINFO)`  
+
+> Note both parameters are unsigned short in little endian order (x86).
+
+Then follows adding IFLA_INFO_KIND attribute to the container.
+```C
+725                     addattr_l(&req.n, sizeof(req), IFLA_INFO_KIND, type,
+726                              strlen(type));
+```
+(gdb) p/x req.buf
+$55 = {0x8, 0x0, 0x3, 0x0, 0x62, 0x72, 0x30, 0x0, 0x4, 0x0, 0x12, 0x0, 0xa, 0x0, 0x1, 0x0, 0x62, 0x72,
+  0x69, 0x64, 0x67, 0x65, 0x0 <repeats 1002 times>}
+
+
+```C
+(gdb) p/x req.buf
+$40 = {0x8, 0x0, 0x3, 0x0, 0x62, 0x72, 0x30, 0x0, 0x4, 0x0, 0x12, 0x0 <repeats 1013 times>}
+```
+
+
 
 **Call `rtnl_talk(&rth, &req.n, 0, 0, NULL)` to create a new bridge link.**  
 ```C
