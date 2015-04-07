@@ -10,6 +10,10 @@
 ### ON.LAB Open Network Operating System (ONOS)
 - [http://onlab.us/](http://onlab.us/)
 
+### OVS
+- [ovs−fields − protocol header fields in OpenFlow and Open vSwitch](http://benpfaff.org/~blp/ovs-fields.7.pdf)  
+- [Summary by Aki-san (private)](https://docs.google.com/a/riava.net/spreadsheets/d/10fUDog9sabGuIMeXq0m6nzuyKzzGUi8tBzwdY3631YI)
+
 ## misc / not organized yet
 
 
