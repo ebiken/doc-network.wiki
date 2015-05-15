@@ -82,3 +82,7 @@ Now, when you run "modprobe openvswitch", kernel will search module to use with 
 ```
 
 Thus, you need to remove existing "kernel/net/openvswitch/openvswitch.ko" to load "extra/openvswitch.ko" which you compiled from source code.
+
+### 3. create / start / init ovsdb
+### 4. start the main OVS deamon
+### 5. change LXC CT config to join OVS bridge
