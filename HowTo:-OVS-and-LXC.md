@@ -31,3 +31,51 @@ lxc3  STOPPED  -          -     NO
 ```
 
 ## 2. Install OVS (OpenVSwitch)
+```text
+/// Download source code
+http://openvswitch.org/download/
+$ wget http://openvswitch.org/releases/openvswitch-2.3.1.tar.gz 
+$ tar xvf openvswitch-2.3.1.tar.gz
+
+/// Install required packages mentioned in INSTALL
+$ sudo apt-get install autoconf
+$ sudo apt-get install libtool
+$ sudo apt-get install build-essential
+
+/// Backup / Remove existing openvswitch.ko Kernel Module.
+$ sudo mv /lib/modules/<kernel-version>/kernel/net/openvswitch/openvswitch.ko openvswitch.ko.backup
+
+/// Make and install
+$ cd ~/openvswitch-2.3.0/
+$ ./boot.sh
+$ ./configure --with-linux=/lib/modules/`uname -r`/build
+$ make
+$ sudo make install
+$ sudo make modules_install
+
+/// Confirm module can be loaded
+$ sudo modprobe openvswitch
+$ sudo lsmod | grep openvswitch
+openvswitch            75931  0
+vxlan                  37619  1 openvswitch
+gre                    13796  1 openvswitch
+libcrc32c              12644  1 openvswitch
+```
+
+## Why you need to remove existing Kernel Module before "make modules_install" ?
+*Note: you may see message "Can't read private key", but this is warning about kernel module (.ko) not signed and not related to module selection logic above.*
+
+When executing "make modules_install", module will be copied (installed) to directory below.
+```text
+/lib/modules/<kernel-version>/extra/
+ex: /lib/modules/3.13.0-48-generic/extra/
+```
+/lib/modules/3.13.0-48-generic/kernel/net/openvswitch/
+
+Now, when you run "modprobe openvswitch", kernel will search module to use with logic below.  
+1. This will be used if it exists.
+```/lib/modules/<kernel-version>/kernel/net/openvswitch/openvswitch.ko```
+2. If not, extra/openvswitch.ko will be used.
+```/lib/modules/<kernel-version>/extra/openvswitch.ko```
+
+Thus, you need to remove existing "kernel/net/openvswitch/openvswitch.ko" to load "extra/openvswitch.ko" which you compiled from source code.
