@@ -1,4 +1,4 @@
-## Install LXC to Ubuntu on AWS EC2
+## 1. Install LXC to Ubuntu on AWS EC2
 
 ```text
 /// Create Ubuntu instance on EC2.
@@ -28,6 +28,6 @@ lxc3  STOPPED  -          -     NO
 
 /// Stop lxc1
 # lxc-stop -n lxc1
-
-
 ```
+
+## 2. Install OVS (OpenVSwitch)
