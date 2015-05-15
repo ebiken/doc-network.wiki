@@ -70,12 +70,15 @@ When executing "make modules_install", module will be copied (installed) to dire
 /lib/modules/<kernel-version>/extra/
 ex: /lib/modules/3.13.0-48-generic/extra/
 ```
-/lib/modules/3.13.0-48-generic/kernel/net/openvswitch/
 
 Now, when you run "modprobe openvswitch", kernel will search module to use with logic below.  
-1. This will be used if it exists.
-```/lib/modules/<kernel-version>/kernel/net/openvswitch/openvswitch.ko```
-2. If not, extra/openvswitch.ko will be used.
-```/lib/modules/<kernel-version>/extra/openvswitch.ko```
+- This will be used if it exists.
+```text
+/lib/modules/<kernel-version>/kernel/net/openvswitch/openvswitch.ko
+```
+- If not, extra/openvswitch.ko will be used.
+```text
+/lib/modules/<kernel-version>/extra/openvswitch.ko
+```
 
 Thus, you need to remove existing "kernel/net/openvswitch/openvswitch.ko" to load "extra/openvswitch.ko" which you compiled from source code.
