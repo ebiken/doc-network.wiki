@@ -47,7 +47,7 @@ $ cd /lib/modules/<kernel-version>/kernel/net/openvswitch/
 $ sudo mv openvswitch.ko openvswitch.ko.backup
 
 /// Make and install
-$ cd ~/openvswitch-2.3.0/
+$ cd ~/openvswitch-2.3.1/
 $ ./boot.sh
 $ ./configure --with-linux=/lib/modules/`uname -r`/build
 $ make
