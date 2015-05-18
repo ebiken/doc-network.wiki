@@ -84,8 +84,8 @@ Now, when you run "modprobe openvswitch", kernel will search module to use with 
 
 Thus, you need to remove existing "kernel/net/openvswitch/openvswitch.ko" to load "extra/openvswitch.ko" which you compiled from source code.
 
-## 3. create / init ovsdb
-You need to create / init OVS Data Base (ovsdb) before using OVS.
+## 3. create / start / init ovsdb
+You need to create / start / init OVS Data Base (ovsdb) before using OVS.
 ```text
 /// Create directory if it doesn't exist.  
 sudo mkdir -p /usr/local/etc/openvswitch
@@ -94,6 +94,14 @@ $ sudo ovsdb-tool create /usr/local/etc/openvswitch/conf.db vswitchd/vswitch.ovs
 /// conf.db will be created under /usr/local/etc/openvswitch
 $ ls /usr/local/etc/openvswitch
 conf.db
+
+/// start ovsdb-server (configuration database)
+$ sudo ovsdb-server --remote=punix:/usr/local/var/run/openvswitch/db.sock \
+                 --remote=db:Open_vSwitch,Open_vSwitch,manager_options \
+                 --private-key=db:Open_vSwitch,SSL,private_key \
+                 --certificate=db:Open_vSwitch,SSL,certificate \
+                 --bootstrap-ca-cert=db:Open_vSwitch,SSL,ca_cert \
+                 --pidfile --detach
 
 /// initialize the database (only the first time)
 $ sudo ovs-vsctl --no-wait init
