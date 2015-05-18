@@ -144,9 +144,9 @@ stp_enable          : false
 
 ## 5. change LXC CT config to join OVS bridge
 
-### Create script LXC will run to bring if up/down
-# vi /etc/lxc/ovsup
+Create script LXC will run to bring if up/down
 ```text
+(# vi /etc/lxc/ovsup)
 #!/bin/bash
 
 BRIDGE="br100"
@@ -155,9 +155,8 @@ ifconfig $5 0.0.0.0 up
 ovs-vsctl --if-exists del-port $BRIDGE $5
 ovs-vsctl --may-exist add-port $BRIDGE $5
 ```
-
-# vi /etc/lxc/ovsdown
 ```text
+(# vi /etc/lxc/ovsdown)
 #!/bin/bash
 
 BRIDGE="br100"
@@ -170,20 +169,20 @@ Make two scripts executable.
 # chmod +x /etc/lxc/ovs*
 ```
 
-### Change config file of each CTs to use br100 (OVS bridge)
-# vi /var/lib/lxc/lxc1/config
-(required for all CTs ... lxc2, lxc3)
+Change config file of each CTs to use br100 (OVS bridge)
+Required for all CTs ... lxc2, lxc3.
 ```text
+(# vi /var/lib/lxc/lxc1/config)
 #lxc.network.link = lxcbr0
 lxc.network.link = br100
 ```
 
-### Change network script of each CTs to assign static IP.
-Assume network of the bridge is 10.100.0.0/24.
+Change network script of each CTs to assign static IP.
+(Assume network of the bridge is 10.100.0.0/24)
+Required for all CTs ... lxc2, lxc3.
 
-# vi /var/lib/lxc/lxc1/rootfs/etc/network/interfaces
-(required for all CTs ... lxc2, lxc3)
 ```text
+(# vi /var/lib/lxc/lxc1/rootfs/etc/network/interfaces)
 auto eth0
 #iface eth0 inet dhcp
 iface eth0 inet static
