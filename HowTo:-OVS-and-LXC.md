@@ -84,7 +84,7 @@ Now, when you run "modprobe openvswitch", kernel will search module to use with 
 
 Thus, you need to remove existing "kernel/net/openvswitch/openvswitch.ko" to load "extra/openvswitch.ko" which you compiled from source code.
 
-### 3. create / init ovsdb
+## 3. create / init ovsdb
 You need to create / init OVS Data Base (ovsdb) before using OVS.
 ```text
 /// Create directory if it doesn't exist.  
@@ -99,7 +99,7 @@ conf.db
 $ sudo ovs-vsctl --no-wait init
 ```
 
-### 4. start the main OVS daemon and create bridge
+## 4. start the main OVS daemon and create bridge
 ```text
 /// start the main Open vSwitch daemon
 $ sudo ovs-vswitchd --pidfile --detach
@@ -134,7 +134,7 @@ status              : {}
 stp_enable          : false
 ```
 
-### 5. change LXC CT config to join OVS bridge
+## 5. change LXC CT config to join OVS bridge
 Assume network of the bridge is 10.100.0.0/24.
 
 
