@@ -43,7 +43,8 @@ $ sudo apt-get install libtool
 $ sudo apt-get install build-essential
 
 /// Backup / Remove existing openvswitch.ko Kernel Module.
-$ sudo mv /lib/modules/<kernel-version>/kernel/net/openvswitch/openvswitch.ko openvswitch.ko.backup
+$ cd /lib/modules/<kernel-version>/kernel/net/openvswitch/
+$ sudo mv openvswitch.ko openvswitch.ko.backup
 
 /// Make and install
 $ cd ~/openvswitch-2.3.0/
@@ -135,6 +136,5 @@ stp_enable          : false
 
 ### 5. change LXC CT config to join OVS bridge
 Assume network of the bridge is 10.100.0.0/24.
-
 
 
