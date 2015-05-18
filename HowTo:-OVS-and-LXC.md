@@ -83,6 +83,58 @@ Now, when you run "modprobe openvswitch", kernel will search module to use with 
 
 Thus, you need to remove existing "kernel/net/openvswitch/openvswitch.ko" to load "extra/openvswitch.ko" which you compiled from source code.
 
-### 3. create / start / init ovsdb
-### 4. start the main OVS deamon
+### 3. create / init ovsdb
+You need to create / init OVS Data Base (ovsdb) before using OVS.
+```text
+/// Create directory if it doesn't exist.  
+sudo mkdir -p /usr/local/etc/openvswitch
+/// Create ovsdb
+$ sudo ovsdb-tool create /usr/local/etc/openvswitch/conf.db vswitchd/vswitch.ovsschema
+/// conf.db will be created under /usr/local/etc/openvswitch
+$ ls /usr/local/etc/openvswitch
+conf.db
+
+/// initialize the database (only the first time)
+$ sudo ovs-vsctl --no-wait init
+```
+
+### 4. start the main OVS daemon and create bridge
+```text
+/// start the main Open vSwitch daemon
+$ sudo ovs-vswitchd --pidfile --detach
+
+/// Add bridge
+$ sudo ovs-vsctl add-br br100
+/// Confirm bridge was created
+$ sudo ovs-vsctl show
+c9d3228e-7b44-4a7d-b891-4873661097c9
+    Bridge "br100"
+        Port "br100"
+            Interface "br100"
+                type: internal
+ebilab@awslab01:~$ sudo ovs-vsctl list bridge
+_uuid               : 95f69aba-528f-434c-9441-04d3ba24868e
+controller          : []
+datapath_id         : "0000ba9af6954c43"
+datapath_type       : ""
+external_ids        : {}
+fail_mode           : []
+flood_vlans         : []
+flow_tables         : {}
+ipfix               : []
+mirrors             : []
+name                : "br100"
+netflow             : []
+other_config        : {}
+ports               : [2b469c98-d8ba-4d36-9536-7bfd6c918241]
+protocols           : []
+sflow               : []
+status              : {}
+stp_enable          : false
+```
+
 ### 5. change LXC CT config to join OVS bridge
+Assume network of the bridge is 10.100.0.0/24.
+
+
+
