@@ -145,4 +145,25 @@ stp_enable          : false
 ## 5. change LXC CT config to join OVS bridge
 Assume network of the bridge is 10.100.0.0/24.
 
+### Create script LXC will run to bring if up/down
+/etc/lxc/ovsup
+```text
+#!/bin/bash
 
+BRIDGE="br100"
+ovs-vsctl --may-exist add-br $BRIDGE
+ifconfig $5 0.0.0.0 up
+ovs-vsctl --if-exists del-port $BRIDGE $5
+ovs-vsctl --may-exist add-port $BRIDGE $5
+```
+
+/etc/lxc/ovsdown
+```text
+#!/bin/bash
+
+BRIDGE="br100"
+ifdown $5
+ovs-vsctl del-port br1 $5
+```
+
+## 6. start OVS automatically after reboot.
