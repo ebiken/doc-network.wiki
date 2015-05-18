@@ -143,10 +143,9 @@ stp_enable          : false
 ```
 
 ## 5. change LXC CT config to join OVS bridge
-Assume network of the bridge is 10.100.0.0/24.
 
 ### Create script LXC will run to bring if up/down
-/etc/lxc/ovsup
+# vi /etc/lxc/ovsup
 ```text
 #!/bin/bash
 
@@ -157,7 +156,7 @@ ovs-vsctl --if-exists del-port $BRIDGE $5
 ovs-vsctl --may-exist add-port $BRIDGE $5
 ```
 
-/etc/lxc/ovsdown
+# vi /etc/lxc/ovsdown
 ```text
 #!/bin/bash
 
@@ -165,5 +164,37 @@ BRIDGE="br100"
 ifdown $5
 ovs-vsctl del-port br1 $5
 ```
+
+Make two scripts executable.
+```text
+# chmod +x /etc/lxc/ovs*
+```
+
+### Change config file of each CTs to use br100 (OVS bridge)
+# vi /var/lib/lxc/lxc1/config
+(required for all CTs ... lxc2, lxc3)
+```text
+#lxc.network.link = lxcbr0
+lxc.network.link = br100
+```
+
+### Change network script of each CTs to assign static IP.
+Assume network of the bridge is 10.100.0.0/24.
+
+# vi /var/lib/lxc/lxc1/rootfs/etc/network/interfaces
+(required for all CTs ... lxc2, lxc3)
+```text
+auto eth0
+#iface eth0 inet dhcp
+iface eth0 inet static
+    address 10.100.0.101
+    netmask 255.255.255.0
+    gateway 10.100.0.1
+    dns-nameservers 8.8.8.8
+```
+
+### start CTs in background
+# start in background (-d)
+sudo lxc-start -n lxc1 -d
 
 ## 6. start OVS automatically after reboot.
