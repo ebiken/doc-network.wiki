@@ -324,3 +324,84 @@ ubuntu@lxc1:~$ arp -an
 ```
 
 ## 6. start OVS automatically after reboot.
+http://trema.hatenablog.jp/entry/2013/09/15/135628
+
+
+### Building Open vSwitch Debian packages
+
+Below steps are picked up from ```INSTALL.Debian``` included in OVS tar archive.
+Read the original file for latest and full description how to create / install Debian package.
+
+Install the "build-essential" and "fakeroot" packages.
+```text
+$ sudo apt-get install build-essential fakeroot
+```
+
+Obtain and unpack an Open vSwitch source distribution and "cd" into its top level directory.
+```text
+(under ~/openvswitch-2.3.1)
+
+$ dpkg-checkbuilddeps
+dpkg-checkbuilddeps: Unmet build dependencies: debhelper (>= 8) libssl-dev graphviz python-all (>= 2.6.6-3~) python-qt4 python-twisted-conch
+
+$ sudo apt-get install  debhelper libssl-dev graphviz python-all python-qt4 python-twisted-conch
+... snip ...
+
+$ dpkg-checkbuilddeps
+(no output == all dependencies installed)
+```
+
+Run below to build and run unit tests
+```text
+(if not make-ing for first time)
+$ make clean
+$ make distclean
+
+$ fakeroot debian/rules binary
+
+(packages are created in the paraent directory of the OVS source destribution)
+$ ls ..
+openvswitch-2.3.1                            openvswitch-pki_2.3.1-1_all.deb
+openvswitch-2.3.1.tar.gz                     openvswitch-switch_2.3.1-1_amd64.deb
+openvswitch-common_2.3.1-1_amd64.deb         openvswitch-test_2.3.1-1_all.deb
+openvswitch-datapath-dkms_2.3.1-1_all.deb    openvswitch-vtep_2.3.1-1_amd64.deb
+openvswitch-datapath-source_2.3.1-1_all.deb  python-openvswitch_2.3.1-1_all.deb
+openvswitch-dbg_2.3.1-1_amd64.deb            start-ovs.sh
+openvswitch-ipsec_2.3.1-1_amd64.deb
+```
+
+### Installing .deb Packages
+
+(debian/openvswitch-switch.README.Debian)
+
+Install kernel module, the "openvswitch-datapath-dkms".
+```text
+$ sudo dpkg -i openvswitch-datapath-dkms_2.3.1-1_all.deb
+```
+
+If dkms something was missing, install first.
+```text
+dpkg: dependency problems prevent configuration of openvswitch-datapath-dkms:
+ openvswitch-datapath-dkms depends on dkms (>= 1.95); however:
+  Package dkms is not installed.
+
+$ sudo apt-get install dkms
+$ sudo dpkg -i openvswitch-datapath-dkms_2.3.1-1_all.deb
+```
+
+Install userspace components of the switch, ```openvswitch-switch``` and ```openvswitch-common```.
+```text
+$ sudo dpkg -i openvswitch-switch_2.3.1-1_amd64.deb openvswitch-common_2.3.1-1_amd64.deb
+```
+
+Reboot and confirm service is running.
+```text
+$ sudo reboot
+
+$ service openvswitch-switch status
+ovsdb-server is running with pid 904
+ovs-vswitchd is running with pid 909
+
+!!!!!?????
+
+```
