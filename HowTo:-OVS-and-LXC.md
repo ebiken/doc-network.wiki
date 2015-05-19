@@ -196,7 +196,131 @@ iface eth0 inet static
 ```
 
 ### start CTs in background
-# start in background (-d)
-sudo lxc-start -n lxc1 -d
+You need to shutdown to exit from CT if start in foreground without -d.
+```text
+# sudo lxc-start -n lxc1 -d
+# sudo lxc-start -n lxc2 -d
+# sudo lxc-start -n lxc3 -d
+```
+
+### Output log after 3 CTs are connected to OVS bridge.
+From host node.
+```text
+root@awslab02:/var/lib/lxc# lxc-ls -f
+NAME  STATE    IPV4          IPV6  AUTOSTART
+--------------------------------------------
+lxc1  RUNNING  10.100.0.101  -     NO
+lxc2  RUNNING  10.100.0.102  -     NO
+lxc3  RUNNING  10.100.0.103  -     NO
+
+root@awslab02:/var/lib/lxc# ovs-vsctl show
+09f7043c-2ec0-40a4-ac89-ace154c503e6
+    Bridge "br100"
+        Port "vethUS2VVY"
+            Interface "vethUS2VVY"
+        Port "br100"
+            Interface "br100"
+                type: internal
+        Port "veth8NNHVI"
+            Interface "veth8NNHVI"
+        Port "veth5QLKS1"
+            Interface "veth5QLKS1"
+        Port "veth6LB8FN"
+            Interface "veth6LB8FN"
+
+root@awslab02:/var/lib/lxc# ovs-vsctl list bridge
+_uuid               : 27065092-b701-4ea4-a412-0630a57207f3
+controller          : []
+datapath_id         : []
+datapath_type       : ""
+external_ids        : {}
+fail_mode           : []
+flood_vlans         : []
+flow_tables         : {}
+ipfix               : []
+mirrors             : []
+name                : "br100"
+netflow             : []
+other_config        : {}
+ports               : [5a4f0e18-a5ab-4319-a6b1-50bef89e33c8, 73847c61-6e93-48d6-b3f9-e662458aeec8, aab0cd9c-9c09-4959-a7dd-5a65530d38c3, bf58d38b-db70-48f2-9e6e-c4466d7cdb8b, d13038db-0e6d-458e-9f07-2536dc927403]
+protocols           : []
+sflow               : []
+status              : {}
+stp_enable          : false
+
+root@awslab02:/var/lib/lxc# ip a
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host
+       valid_lft forever preferred_lft forever
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9001 qdisc pfifo_fast state UP group default qlen 1000
+    link/ether 06:d3:2c:f5:f8:b9 brd ff:ff:ff:ff:ff:ff
+    inet 172.30.0.96/24 brd 172.30.0.255 scope global eth0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::4d3:2cff:fef5:f8b9/64 scope link
+       valid_lft forever preferred_lft forever
+3: lxcbr0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UNKNOWN group default
+    link/ether 7e:e2:cd:c9:bd:9f brd ff:ff:ff:ff:ff:ff
+    inet 10.0.3.1/24 brd 10.0.3.255 scope global lxcbr0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::7ce2:cdff:fec9:bd9f/64 scope link
+       valid_lft forever preferred_lft forever
+9: veth8NNHVI: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
+    link/ether fe:bf:c7:c7:7e:40 brd ff:ff:ff:ff:ff:ff
+    inet6 fe80::fcbf:c7ff:fec7:7e40/64 scope link
+       valid_lft forever preferred_lft forever
+11: vethUS2VVY: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
+    link/ether fe:5d:ea:05:91:d3 brd ff:ff:ff:ff:ff:ff
+    inet6 fe80::fc5d:eaff:fe05:91d3/64 scope link
+       valid_lft forever preferred_lft forever
+13: veth6LB8FN: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
+    link/ether fe:32:bf:4d:c6:5f brd ff:ff:ff:ff:ff:ff
+    inet6 fe80::fc32:bfff:fe4d:c65f/64 scope link
+       valid_lft forever preferred_lft forever
+```
+
+From CT.
+```text
+/// attach console (ctrl-a + q to detach)
+# lxc-console -n lxc1
+(default user/pass = ubuntu/ubuntu)
+ubuntu@lxc1:~$ ip a
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host
+       valid_lft forever preferred_lft forever
+8: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
+    link/ether 00:16:3e:5c:ec:49 brd ff:ff:ff:ff:ff:ff
+    inet 10.100.0.101/24 brd 10.100.0.255 scope global eth0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::216:3eff:fe5c:ec49/64 scope link
+       valid_lft forever preferred_lft forever
+
+ubuntu@lxc1:~$ ping 10.100.0.102 -c 2
+PING 10.100.0.102 (10.100.0.102) 56(84) bytes of data.
+64 bytes from 10.100.0.102: icmp_seq=1 ttl=64 time=0.215 ms
+64 bytes from 10.100.0.102: icmp_seq=2 ttl=64 time=0.054 ms
+
+--- 10.100.0.102 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 999ms
+rtt min/avg/max/mdev = 0.054/0.134/0.215/0.081 ms
+ubuntu@lxc1:~$ ping 10.100.0.103 -c 2
+PING 10.100.0.103 (10.100.0.103) 56(84) bytes of data.
+64 bytes from 10.100.0.103: icmp_seq=1 ttl=64 time=0.229 ms
+64 bytes from 10.100.0.103: icmp_seq=2 ttl=64 time=0.056 ms
+
+--- 10.100.0.103 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 999ms
+rtt min/avg/max/mdev = 0.056/0.142/0.229/0.087 ms
+
+ubuntu@lxc1:~$ arp -an
+? (10.100.0.103) at 00:16:3e:48:ca:5f [ether] on eth0
+? (10.100.0.102) at 00:16:3e:d3:74:8c [ether] on eth0
+? (10.100.0.1) at <incomplete> on eth0
+```
 
 ## 6. start OVS automatically after reboot.
