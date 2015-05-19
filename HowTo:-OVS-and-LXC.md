@@ -170,11 +170,14 @@ Make two scripts executable.
 ```
 
 Change config file of each CTs to use br100 (OVS bridge)
+Comment out link parameter which describing bridge to be connected.  
+Add script just mentioned above which are executed after up/down.  
 Required for all CTs ... lxc2, lxc3.
 ```text
 (# vi /var/lib/lxc/lxc1/config)
 #lxc.network.link = lxcbr0
-lxc.network.link = br100
+lxc.network.script.up = /etc/lxc/ovsup
+lxc.network.script.down = /etc/lxc/ovsdown
 ```
 
 Change network script of each CTs to assign static IP.
