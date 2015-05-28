@@ -2,6 +2,7 @@
 + Broadcom ASIC + OVS + XORP(aquired)  
 
 ### [Big Switch Networks](http://www.bigswitch.com/)  
+Non-OpenFlow, SDN focused HW switch with OSS GUI.  
 Two Products
  - Big Cloud Fabric ... multi-hypervisor based hyperscale networking.  
   The BCF solution is available in two editions: P-Clos / Unified P+V Clos edition.
