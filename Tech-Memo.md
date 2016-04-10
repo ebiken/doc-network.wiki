@@ -17,6 +17,9 @@ List pointers or short notes.
     * [Netdev 1.1 Talk: Harald Welte & Andreas Schultz](http://www.netdevconf.org/1.1/talk-kernel-level-gtp-generic-tunneling-protocol-implementation-harald-welte-andreas-schultz.html)
     * [video 27min](https://www.youtube.com/watch?v=puCMipd8fck)
 
+### Reference articles / blogs
+* [@IT: 次世代の無線技術、LTEの仕組みが分かる](http://www.atmarkit.co.jp/ait/series/2535/)
+
 ## Mobile news
 ### NTT-DOCOMO
 * 2016/03/14 [vEPCやACIを納入：NECとシスコ、エリクソン、NTTドコモのNFV基盤への採用を発表](http://www.atmarkit.co.jp/ait/articles/1603/14/news068.html)
