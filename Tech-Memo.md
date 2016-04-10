@@ -1,0 +1,22 @@
+List pointers or short notes.
+
+## Netdev x.y
+* Netdev 1.1
+  * slides: http://www.netdevconf.org/1.1/proceedings/slides/
+  * Schedule: http://www.netdevconf.org/1.1/schedule.html
+  * Videos: https://www.youtube.com/channel/UCribHdOMgiD5R3OUDgx2qTg
+
+
+## Mobile
+* Software implementations
+  * OSMOCOM ~ Open Source Mobile Communications: https://osmocom.org/
+    * Slide: [Netdev 1.1 - Running Cellular Network Infrastructure on Linux](http://www.netdevconf.org/1.1/proceedings/slides/welte-foss-cellular-network-linux.pdf)
+  * OpenGGSN ~ Gateway GPRS Support Node: https://sourceforge.net/projects/ggsn/
+
+Linux Kernel 
+* Kernel-level GTP implementation (Generic Tunneling Protocol)
+  * [Netdev 1.1 Talk: Harald Welte & Andreas Schultz](http://www.netdevconf.org/1.1/talk-kernel-level-gtp-generic-tunneling-protocol-implementation-harald-welte-andreas-schultz.html)
+  * [video 27min](https://www.youtube.com/watch?v=puCMipd8fck)
+
+
+
