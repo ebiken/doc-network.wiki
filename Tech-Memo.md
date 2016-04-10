@@ -1,5 +1,9 @@
 List pointers or short notes.
 
+## MISC
+* NetOpsCoding
+  * [Advent Callendar 2015](http://qiita.com/advent-calendar/2015/netopscoding)
+
 ## Netdev x.y
 * Netdev 1.1
   * slides: http://www.netdevconf.org/1.1/proceedings/slides/
