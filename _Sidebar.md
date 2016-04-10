@@ -1,3 +1,6 @@
+## General
+[Tech memo](https://github.com/ebiken/doc-network/wiki/Tech-Memo)
+
 ## Linux Kernel Notes
 
 [Basics: NETLINK](https://github.com/ebiken/doc-network/wiki/Linux-Basics-:-NETLINK)  
