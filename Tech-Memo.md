@@ -20,6 +20,9 @@ List pointers or short notes.
 ### Reference articles / blogs
 * [@IT: 次世代の無線技術、LTEの仕組みが分かる](http://www.atmarkit.co.jp/ait/series/2535/)
 
+### misc facts
+* SMS = 回線交換網を利用。LTEでは利用不可。
+
 ## Mobile news
 ### NTT-DOCOMO
 * 2016/03/14 [vEPCやACIを納入：NECとシスコ、エリクソン、NTTドコモのNFV基盤への採用を発表](http://www.atmarkit.co.jp/ait/articles/1603/14/news068.html)
