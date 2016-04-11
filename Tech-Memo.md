@@ -1,4 +1,5 @@
-List pointers or short notes.
+List pointers or short notes.  
+See also : https://github.com/pontonetworks/doc/wiki
 
 ## Initictives to look into
 * switchdev ... implementing switch abstract on Linux
