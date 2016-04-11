@@ -3,7 +3,6 @@ List pointers or short notes.
 ## MISC initicatives to look into
 * NetOpsCoding
   * [Advent Callendar 2015](http://qiita.com/advent-calendar/2015/netopscoding)
-
 * switchdev ... implementing switch abstract on Linux
   * Cumulus, Mellanox, 
 
