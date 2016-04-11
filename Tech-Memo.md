@@ -1,8 +1,6 @@
 List pointers or short notes.
 
-## MISC initictives to look into
-* NetOpsCoding
-  * [Advent Calendar 2015](http://qiita.com/advent-calendar/2015/netopscoding)
+## Initictives to look into
 * switchdev ... implementing switch abstract on Linux
   * Cumulus, Mellanox (HW offload), 
 
@@ -11,7 +9,6 @@ List pointers or short notes.
   * slides: http://www.netdevconf.org/1.1/proceedings/slides/
   * Schedule: http://www.netdevconf.org/1.1/schedule.html
   * Videos: https://www.youtube.com/channel/UCribHdOMgiD5R3OUDgx2qTg
-
 
 ## Mobile
 * Software implementations
@@ -32,4 +29,8 @@ List pointers or short notes.
 ## Mobile news
 ### NTT-DOCOMO
 * 2016/03/14 [vEPCやACIを納入：NECとシスコ、エリクソン、NTTドコモのNFV基盤への採用を発表](http://www.atmarkit.co.jp/ait/articles/1603/14/news068.html)
+
+## MISC
+* NetOpsCoding
+  * [Advent Calendar 2015](http://qiita.com/advent-calendar/2015/netopscoding)
 
