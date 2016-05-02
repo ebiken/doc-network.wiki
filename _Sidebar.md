@@ -1,5 +1,7 @@
 ## General
-[Tech memo](https://github.com/ebiken/doc-network/wiki/Tech-Memo)
+
+* [Tech memo](https://github.com/ebiken/doc-network/wiki/Tech-Memo)
+* [Notes: Tech blog, book and video](https://github.com/ebiken/doc-network/wiki/Notes:-Tech-blog,-book-and-video)
 
 ## Linux Kernel Notes
 
