@@ -4,7 +4,7 @@
 * [Conference and Events](https://github.com/ebiken/doc-network/wiki/Conference-and-Events)
 * [Notes: Tech blog, book and video](https://github.com/ebiken/doc-network/wiki/Notes:-Tech-blog,-book-and-video)
 
-## Linux Kernel Notes
+## [Linux Kernel Notes](#linux-kernel-notes)
 
 [Basics: NETLINK](https://github.com/ebiken/doc-network/wiki/Linux-Basics-:-NETLINK)  
 [Basics: RCU locking](https://github.com/ebiken/doc-network/wiki/Linux-Basics-:-RCU-locking)  
