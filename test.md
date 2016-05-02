@@ -9,14 +9,14 @@ Most of the issues building XPliant White Model are missing packages. So careful
 * [Overview](#overview)
 * [Installation](#installation)
     * [required packages](#required-packages)
-    * [File / Directory](#file-/-directory)
-    * [Setup demoapi (Python Flask-restful)](#)
-    * XDK & OVS source code setup
-    * Building XPliant White Model via ponto-xp scripts
-* Running the DEMO (demoapi + ponto-xp)
-    * Run XPliant simulator (White Model) using ponto-xp
-    * Using demoapi to add REST interface.
-* Other misc memo
+    * [File / Directory](#file--directory)
+    * [Setup demoapi (Python Flask-restful)](#setup-demoapi-python-flask-restful)
+    * [XDK & OVS source code setup](#xdk--ovs-source-code-setup)
+    * [Building XPliant White Model via ponto-xp scripts](#building-xpliant-white-model-via-ponto-xp-scripts)
+* [Running the DEMO (demoapi + ponto-xp)](#running-the-demo-demoapi--ponto-xp)
+    * [Run XPliant simulator (White Model) using ponto-xp](#run-xpliant-simulator-white-model-using-ponto-xp)
+    * [Using demoapi to add REST interface](#using-demoapi-to-add-rest-interface)
+* [Other misc memo](#other-misc-memo)
 
 
 # Overview
@@ -247,7 +247,7 @@ PING 172.20.0.1 (172.20.0.1) 56(84) bytes of data.
 64 bytes from 172.20.0.1: icmp_seq=2 ttl=64 time=125 ms
 ```
 
-## Using demoapi to add REST interface.
+## Using demoapi to add REST interface
 
 * Move to Terminal:2 and run demoapi.
     * It's mandatory to run this in Terminal:2 where XPliant simulator (White Model) is running in sandbox environment.
@@ -341,3 +341,4 @@ curl -H "Accept: application/json"  http://localhost:8080/api/dev/xp/bridge/br0/
     * Type below and it will be simple `$PATH_TO_CURRENT_DIR$ `. (ex: `~$`, `~/3.1$`)
     * `export PS1="\w\\$ "`
     * Check this site to generate customized one: [http://ezprompt.net/](http://ezprompt.net/)
+
