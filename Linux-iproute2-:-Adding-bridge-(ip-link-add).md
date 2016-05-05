@@ -1,12 +1,14 @@
 Adding bridge
 ---
-Command to add bridge is as follows.   link add name br0 type bridge`  
+Command to add bridge is as follows.  
+
+`link add name br0 type bridge`  
 
 When this command is executed, `do_iplink()` will call  
 `iplink_modify(RTM_NEWLINK, NLM_F_CREATE|NLM_F_EXCL, argc-1, argv+1);`  
 which will do below.
 
-- Create `struct iplink_req req` to store parameters when in rtnetlink message.
+- Create `struct iplink_req req` to store parameters in rtnetlink message.
 - Parse command options calling `iplink_parse()`.
 - Add interface name "br0" as an attribute of req. `rta_type IFLA_IFNAME`
 - Add link type "bridge" as an attribute of req. `rta_type IFLA_INFO_KIND`
