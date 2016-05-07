@@ -20,4 +20,6 @@
     * NIC ASIC is still doing basic offloads. (TCP Segmentation Offload, VLAN/VxLAN encap etc.?)
     * FPGA is applying policy on top of it.
 
-
+# email threads
+* [ovs-dev: ovn: QOS updates with DSCP support](http://openvswitch.org/pipermail/dev/2016-May/070599.html)
+    * Discussion about QoS on OVN.
