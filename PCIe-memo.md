@@ -6,7 +6,7 @@
 # PCIe Facts
 ## PCI Express (PCIe) link performance per version
 > From http://en.wikipedia.org/wiki/PCI_Express
-
+![pcie-link-performance.png](https://github.com/ebiken/doc-network/wiki/img/pcie-link-performance.png)
 
 
 # clipping

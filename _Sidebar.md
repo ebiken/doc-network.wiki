@@ -4,6 +4,10 @@
 * [Conference and Events](https://github.com/ebiken/doc-network/wiki/Conference-and-Events)
 * [Notes: Tech blog, book and video](https://github.com/ebiken/doc-network/wiki/Notes:-Tech-blog,-book-and-video)
 
+## Other Tech
+
+* [PCIe memo](https://github.com/ebiken/doc-network/wiki/PCIe-memo)
+
 ## [Linux Kernel Notes](https://github.com/ebiken/doc-network/wiki/Linux-Kernel-Notes)
 
 [Basics: NETLINK](https://github.com/ebiken/doc-network/wiki/Linux-Basics-:-NETLINK)  
