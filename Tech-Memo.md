@@ -1,9 +1,17 @@
 List pointers or short notes.  
 See also : https://github.com/pontonetworks/doc/wiki
 
-## Initictives to look into
+## Initiatives to look into
 * switchdev ... implementing switch abstract on Linux
   * Cumulus, Mellanox (HW offload), 
+
+## Groups
+* [Open Grid Forum](https://www.ogf.org/)
+    * An Open Global Forum for Advanced Distributed Computing
+    * OGF is an open global community committed to driving the rapid evolution and adoption of modern advanced applied distributed computing, including cloud, grid and associated storage, networking and workflow methods.
+    * [Network Service Interface Working Group]() has released [standard documents](https://www.ogf.org/ogf/doku.php/documents/documents).
+    * ex: Network Service Framework (NSF), Interface (NSI), Agent (NSA)
+    * Contributors from Japan: Tomohiro Kudoh, AIST | Takahiro Miyamoto, KDDI R&D Laboratories
 
 ## Netdev x.y
 * Netdev 1.1
