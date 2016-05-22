@@ -12,6 +12,8 @@ This page describes media types, vendors, price of 100/40/25/10 Ethernet.
     * APRICOT 2014
     * Greg Hankins @ alcatel-lucent
     * Matrix and photos of modules, specifications, media etc.
+* [Mellanox Brochure](http://www.mellanox.com/related-docs/products/Ethernet_Adapter_Brochure.pdf)
+    * List of NICs with Connector(module type), Host BUS (PCIe), OS Support, Order Number
 
 Module standards (Transceiver)
 
