@@ -6,7 +6,8 @@
 
 ## Other Tech
 
-* [PCIe memo](https://github.com/ebiken/doc-network/wiki/PCIe-memo)
+* [Ethernet : spec product price](./Ethernet-:-spec--product--price)
+* [PCIe memo](PCIe-memo)
 
 ## [Linux Kernel Notes](https://github.com/ebiken/doc-network/wiki/Linux-Kernel-Notes)
 
