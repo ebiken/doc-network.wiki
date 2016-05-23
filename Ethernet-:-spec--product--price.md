@@ -33,3 +33,25 @@ Standard
 * IEEE 802.3bj : 100GBASE-CR4, (backplane: -KP4, -KR4)
 * IEEE 802.3bm : 100GBASE-SR4
 * IEEE 802.3ba : 100GBASE-LR4, 100GBASE-ER4, -CR10(old), -SR10(old)
+
+# Products and Pricing
+
+## NIC
+
+* Mellanox: ConnectX-4 EN 100GbE dual-port (MCX416A-CCAT)
+    * QSFP28, PCIe3.0 x16, tall bracket, ROHS R6
+    * 256,800 JPY (2016/05/23)
+* Mellanox: ???? 25G NIC
+    * Single Port: 46,000 JPY (2016/05/23)
+    * Dual Port: 68,000 JPY (2016/05/23)
+
+## Cable
+
+* Mellanox 100G Optics
+    * VCSEL-Based Active Optical Cables
+        * length 10m: 83,000 JPY (2016/05/23)
+* Mellanox 100G Copper
+    * Direct Attach: length 3m: 17,000 JPY (2016/05/23)
+* Mellanox 100G/25G break out Copper
+    * Direct Attach: length 3m: 30,000 JPY (2016/05/23)
+
