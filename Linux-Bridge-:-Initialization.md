@@ -6,8 +6,7 @@ Index
 
 Initialization of the module
 ---
-Method which will initialize Linux Bridge module is registered using `module_init()` in `br.c`. 
-This is called when module is loaded via `insmod` or `modprobe`.
+Methods which will initialize Linux Bridge module is registered using `module_init()` in `br.c`. This is called when a module is loaded via `insmod` or `modprobe`.
 You can also find method called during `rmmod` registered using `module_exit()`.
 ```C
 module_init(br_init)
@@ -51,9 +50,9 @@ Initialize netlink.
 Set IOCTL hook, br_ioctl_deviceless_stub(), which will process IOCTL commands when device does not exists. (TODO: need confirmation)  
 Note: br_dev_ioctl() is registered in br_dev_setup() to handle IOCTL commands as bridge device. (br_device.c)  
 
-Diving into each functions
+Diving into each function
 ---
-Now, let's look into the details of each functions called in `br_init()`.
+Now, let's look into the details of each function called in `br_init()`.
 
 ### 1. stp_proto_register(&br_stp_proto)
 `stp_proto_register()` is defined in (net/802/stp.c) as part of STP (Spanning Tree Protocol) implementation.
@@ -106,7 +105,7 @@ static struct pernet_operations br_net_ops = {
 `br_nf_core_init()` simply set `pcpuc_entries` in `fake_dst_ops` to 0.  
 Note that `pcpuc_entries` is part of `struct dst_ops (include/net/dst_ops.h)`, and there are some other function pointers and variables which are not initialized in fake_dst_ops definition below.
 
-*TODO: Identify why netfilter wants this fake_dst_ops (fake destination cache?) in the first place.*  
+*TODO: Identify why Netfilter wants this fake_dst_ops (fake destination cache?) in the first place.*  
 
 ```C
 (net/bridge/br_nf_core.c)
