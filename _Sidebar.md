@@ -11,7 +11,7 @@
 
 ## Mobile
 * [Mobile Technology](https://github.com/ebiken/doc-network/wiki/Mobile-Technology)
-* [Mobile Technology (Acronyms)]
+* [Mobile Technology (Acronyms)]()
 
 ## [Linux Kernel Notes](https://github.com/ebiken/doc-network/wiki/Linux-Kernel-Notes)
 
