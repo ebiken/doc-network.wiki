@@ -9,6 +9,10 @@
 * [Ethernet : spec product price](./Ethernet-:-spec--product--price)
 * [PCIe memo](PCIe-memo)
 
+## Mobile
+* [Mobile Technology](https://github.com/ebiken/doc-network/wiki/Mobile-Technology)
+* [Mobile Technology (Acronyms)]
+
 ## [Linux Kernel Notes](https://github.com/ebiken/doc-network/wiki/Linux-Kernel-Notes)
 
 [Basics: NETLINK](https://github.com/ebiken/doc-network/wiki/Linux-Basics-:-NETLINK)  
