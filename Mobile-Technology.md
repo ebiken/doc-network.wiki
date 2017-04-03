@@ -5,7 +5,9 @@
 * [3GPP TR 22.891](https://portal.3gpp.org/desktopmodules/Specifications/SpecificationDetails.aspx?specificationId=2897)
  Feasibility Study on New Services and Markets Technology Enablers (Release 14)
   * Describes 74 use cases including EMBB, URLLC, mMTC, Slicing.
-* []()
+* [3GPP TR 23.799](https://portal.3gpp.org/desktopmodules/Specifications/SpecificationDetails.aspx?specificationId=3008)
+ Study on Architecture for Next Generation System (Release 14)
+  * Network Slicing, considerations and possible architectures.
 * []()
 * []()
 * []()
