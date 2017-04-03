@@ -1,0 +1,20 @@
+
+# Standards and Organizations
+## 3GPP
+
+* [3GPP TR 22.891](https://portal.3gpp.org/desktopmodules/Specifications/SpecificationDetails.aspx?specificationId=2897)
+ Feasibility Study on New Services and Markets Technology Enablers (Release 14)
+  * Describes 74 use cases including EMBB, URLLC, mMTC, Slicing.
+* []()
+* []()
+* []()
+* []()
+
+# Reference Docs
+## NTT DOCOMO Technical Journal
+
+* [Library Index](https://www.nttdocomo.co.jp/corporate/technology/rd/technical_journal/bn/)
+* [Vol.24 No.2 (Jul. 2016)](https://www.nttdocomo.co.jp/corporate/technology/rd/technical_journal/bn/vol24_2/)
+  * 3.5GHz帯TD-LTE
+  * LTE-Advanced Release13標準化
+
