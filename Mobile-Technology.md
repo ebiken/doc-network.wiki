@@ -1,3 +1,8 @@
+# Research Topics
+## Network slicing in 5G Networks.
+* eNodeB
+  * SDN対応させる必要あり。現在どうやってて将来どうなるのか？
+  * MPLS Japan Softbank の資料では OVSを利用するアイディアも図示されていた。
 
 # Standards and Organizations
 ## 3GPP
