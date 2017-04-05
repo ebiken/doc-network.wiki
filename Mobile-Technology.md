@@ -4,6 +4,10 @@
   * SDN対応させる必要あり。現在どうやってて将来どうなるのか？
   * MPLS Japan Softbank の資料では OVSを利用するアイディアも図示されていた。
 
+# Mobile Players
+* Major: Ericsson (Core), Qualcomm (Device)
+* Challenger: Nokia, Huawei
+
 # Standards and Organizations
 ## 3GPP
 
