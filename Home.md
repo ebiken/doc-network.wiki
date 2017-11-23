@@ -2,6 +2,11 @@
 
 * [Event and Conference list](https://docs.google.com/spreadsheets/d/1cWPB16597N-33qIZFVS0WLcYap8hzOh-SkUk11rTxYs/edit#gid=0) (private)
 
+## References
+### SRv6
+* [Segment Routing IPv6 for Mobile User-Plane (draft-matsushima-spring-dmm-srv6-mobile-uplane)](https://datatracker.ietf.org/doc/draft-matsushima-spring-dmm-srv6-mobile-uplane/)
+  * [Update on -03 (Slide from IETF100)](https://datatracker.ietf.org/meeting/100/materials/slides-100-dmm-srv6-for-mobile-user-plane)
+
 ## Chips, Hardware and Appliance
 * [Ethernet and OpenFlow chips/ASICs](Ethernet-and-OpenFlow-chips-ASICs)
 * [OpenFlow NFV Vendors](OpenFlow NFV Vendors)
