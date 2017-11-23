@@ -1,7 +1,6 @@
 ## General
 
 * [Tech memo](https://github.com/ebiken/doc-network/wiki/Tech-Memo)
-* [Conference and Events](https://github.com/ebiken/doc-network/wiki/Conference-and-Events)
 * [Notes: Tech blog, book and video](https://github.com/ebiken/doc-network/wiki/Notes:-Tech-blog,-book-and-video)
 
 ## Other Tech
