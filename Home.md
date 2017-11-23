@@ -3,9 +3,16 @@
 * [Event and Conference list](https://docs.google.com/spreadsheets/d/1cWPB16597N-33qIZFVS0WLcYap8hzOh-SkUk11rTxYs/edit#gid=0) (private)
 
 ## References
-### SRv6
-* [Segment Routing IPv6 for Mobile User-Plane (draft-matsushima-spring-dmm-srv6-mobile-uplane)](https://datatracker.ietf.org/doc/draft-matsushima-spring-dmm-srv6-mobile-uplane/)
+### DMM / Mobile / SRv6
+* [Distributed Mobility Management (dmm) WG](https://datatracker.ietf.org/wg/dmm/documents/)
+* Segment Routing IPv6 for Mobile User-Plane
+  * [draft-matsushima-spring-dmm-srv6-mobile-uplane](https://datatracker.ietf.org/doc/draft-matsushima-spring-dmm-srv6-mobile-uplane/)
   * [Update on -03 (Slide from IETF100)](https://datatracker.ietf.org/meeting/100/materials/slides-100-dmm-srv6-for-mobile-user-plane)
+* Protocol for Forwarding Policy Configuration (FPC) in DMM
+  * [draft-ietf-dmm-fpc-cpdp](https://datatracker.ietf.org/doc/draft-ietf-dmm-fpc-cpdp/)
+
+* Stateless user-plane architecture for virtualized EPC (vEPC)
+  * [draft-matsushima-stateless-uplane-vepc-06](https://datatracker.ietf.org/doc/draft-matsushima-stateless-uplane-vepc/)(expired)
 
 ## Chips, Hardware and Appliance
 * [Ethernet and OpenFlow chips/ASICs](Ethernet-and-OpenFlow-chips-ASICs)
