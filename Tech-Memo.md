@@ -4,6 +4,11 @@ List pointers or short notes.
 * switchdev ... implementing switch abstract on Linux
   * Cumulus, Mellanox (HW offload), 
 
+## NetConf/YANG
+
+* FRRouting YANG/NETCONG Architecture (by Renato Westphal)
+    * [https://github.com/opensourcerouting/frr/wiki/Architecture](https://github.com/opensourcerouting/frr/wiki/Architecture)
+
 ## Groups
 * [Open Grid Forum](https://www.ogf.org/)
     * An Open Global Forum for Advanced Distributed Computing
