@@ -1,7 +1,5 @@
 # Welcome to the doc network wiki!
 
-* [Event and Conference list](https://docs.google.com/spreadsheets/d/1cWPB16597N-33qIZFVS0WLcYap8hzOh-SkUk11rTxYs/edit#gid=0) (private)
-
 ## References
 ### DMM / Mobile / SRv6
 * [Distributed Mobility Management (dmm) WG](https://datatracker.ietf.org/wg/dmm/documents/)
